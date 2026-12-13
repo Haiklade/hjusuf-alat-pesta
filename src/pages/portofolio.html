@@ -1,0 +1,67 @@
+<!-- meta
+title: Portofolio Acara | Haji Jusuf Alat Pesta
+description: Foto dan video asli acara yang ditangani Haji Jusuf Alat Pesta: peresmian, HUT RI, seminar, pameran, acara sekolah, dan pernikahan di Jabodetabek & Karawang.
+nav: portofolio
+preload: assets/img/dekorasi-bunga-panggung.webp
+-->
+<main id="main">
+
+  <section class="page-hero">
+    <img src="assets/img/dekorasi-bunga-panggung.webp" alt="" width="1600" height="1200" fetchpriority="high">
+    <div class="page-hero__inner container">
+      <h1 class="page-hero__title">Portofolio</h1>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="foto-title">
+    <div class="container">
+      <h2 class="section-title" id="foto-title">Galeri Foto</h2>
+      <p class="section-sub">Foto asli dari acara yang kami tangani. Pilih kategori untuk menyaring.</p>
+
+      <div class="filters" role="group" aria-label="Filter portofolio">
+        <button type="button" class="filter is-active" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="filter" data-filter="korporat" aria-pressed="false">Korporat</button>
+        <button type="button" class="filter" data-filter="instansi" aria-pressed="false">Instansi</button>
+        <button type="button" class="filter" data-filter="keluarga" aria-pressed="false">Pernikahan &amp; Keluarga</button>
+        <button type="button" class="filter" data-filter="sekolah" aria-pressed="false">Sekolah</button>
+      </div>
+
+      <ul class="gallery" data-gallery>
+{{gallery:all}}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Video galeri ===== -->
+  <section class="section section--soft" id="video" aria-labelledby="video-title">
+    <div class="container">
+      <h2 class="section-title" id="video-title">Video Galeri</h2>
+      <p class="section-sub">Suasana tenda dan dekorasi kami langsung dari lokasi acara.</p>
+      <ul class="videos">
+{{video:all}}
+      </ul>
+    </div>
+  </section>
+
+{{> trust}}
+
+  <section class="cta-band" aria-label="Ajakan cek tanggal">
+    <div class="container">
+      <div class="cta-band__box">
+        <h2 class="cta-band__title">Ingin Acara Anda Seperti Ini?</h2>
+        <a href="kontak.html" class="btn btn--outline">Cek Tanggal</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Lightbox portofolio ===== -->
+<div class="lightbox" data-lightbox-box hidden role="dialog" aria-modal="true" aria-label="Foto portofolio">
+  <button type="button" class="lightbox__close icon-btn" data-lightbox-close aria-label="Tutup foto"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev icon-btn" data-lightbox-prev aria-label="Foto sebelumnya"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+  <figure class="lightbox__figure">
+    <img data-lightbox-img src="" alt="">
+    <figcaption data-lightbox-cap></figcaption>
+  </figure>
+  <button type="button" class="lightbox__nav lightbox__nav--next icon-btn" data-lightbox-next aria-label="Foto berikutnya"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+</div>

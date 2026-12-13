@@ -1,0 +1,13 @@
+# File mentah (foto/video asli WhatsApp) — versi web ada di assets/
+gambar/
+
+# Log aktivitas agent & setting lokal
+logs/
+.claude/
+
+# Sistem
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

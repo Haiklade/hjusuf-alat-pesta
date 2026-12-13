@@ -1,0 +1,100 @@
+<!-- meta
+title: Katalog Sewa Tenda, Kursi Futura, Panggung & Dekorasi | Haji Jusuf Alat Pesta
+description: Katalog sewa tenda dekor, tenda sarnafil, kursi futura, meja bundar, panggung, dekorasi bunga, backdrop, dan misty fan. Simpan ke wishlist dan kirim permintaan via WhatsApp.
+nav: katalog
+preload: assets/img/tenda-dekor-gold-putih.webp
+-->
+<main id="main">
+
+  <section class="page-hero">
+    <img src="assets/img/tenda-dekor-gold-putih.webp" alt="" width="1200" height="1600" fetchpriority="high">
+    <div class="page-hero__inner container">
+      <h1 class="page-hero__title">Katalog</h1>
+    </div>
+  </section>
+
+  <!-- ===== Cara memakai katalog ===== -->
+  <section class="process" aria-label="Cara memakai katalog">
+    <div class="container process__grid">
+      <div class="process__item">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-search"/></svg>
+        <h2>Lihat Katalog</h2>
+        <p>Telusuri perlengkapan yang tersedia di bawah ini.</p>
+      </div>
+      <div class="process__item">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-heart"/></svg>
+        <h2>Simpan ke Wishlist</h2>
+        <p>Tekan ikon hati pada setiap perlengkapan yang Anda butuhkan.</p>
+      </div>
+      <div class="process__item">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-send"/></svg>
+        <h2>Kirim Permintaan</h2>
+        <p>Buka wishlist di kanan atas, lalu kirim ke WhatsApp kami.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Daftar katalog ===== -->
+  <!-- CATATAN: harga diatur di src/data/katalog.json, lalu jalankan: python tools/build.py -->
+  <section class="section" aria-labelledby="daftar-title">
+    <div class="container">
+      <h2 class="section-title" id="daftar-title">Perlengkapan Kami</h2>
+      <ul class="catalog-grid">
+{{catalog:grid}}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Pilihan warna dekor ===== -->
+  <section class="section section--soft" aria-labelledby="warna-title">
+    <div class="container">
+      <h2 class="section-title section-title--sm" id="warna-title">Pilihan Warna Dekor</h2>
+      <p class="section-sub">Pilih warna, nanti otomatis terisi di formulir cek tanggal.</p>
+      <ul class="colors__list">
+        <li><button type="button" class="swatch" data-color-pick="Gold - Putih"><img src="assets/img/tenda-dekor-gold-putih.webp" alt="" width="1200" height="1600" loading="lazy"><span>Gold &amp; Putih</span></button></li>
+        <li><button type="button" class="swatch" data-color-pick="Merah - Putih"><img src="assets/img/tenda-merah-putih-kursi-futura.webp" alt="" width="1280" height="720" loading="lazy"><span>Merah &amp; Putih</span></button></li>
+        <li><button type="button" class="swatch" data-color-pick="Biru - Putih"><img src="assets/img/tenda-dekor-biru-putih.webp" alt="" width="1600" height="1200" loading="lazy"><span>Biru &amp; Putih</span></button></li>
+        <li><button type="button" class="swatch" data-color-pick="Ungu - Putih"><img src="assets/img/tenda-dekor-ungu-putih.webp" alt="" width="1200" height="1600" loading="lazy"><span>Ungu &amp; Putih</span></button></li>
+        <li><button type="button" class="swatch" data-color-pick="Hitam - Gold"><img src="assets/video/tenda-dekor-hitam-gold.webp" alt="" width="478" height="850" loading="lazy"><span>Hitam &amp; Gold</span></button></li>
+        <li><button type="button" class="swatch" data-color-pick="Cream"><img src="assets/img/tenda-dekor-cream-sekolah.webp" alt="" width="1600" height="1200" loading="lazy"><span>Cream</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Paket ===== -->
+  <section class="section" id="paket" aria-labelledby="paket-title">
+    <div class="container">
+      <h2 class="section-title" id="paket-title">Pilihan Paket</h2>
+      <p class="section-sub">Paket siap pakai untuk acara yang paling sering kami tangani.</p>
+      <ul class="packages">
+        <li class="package">
+          <p class="package__tag">Paket Praktis</p>
+          <h3 class="package__title">Tenda + Kursi Futura</h3>
+          <p class="package__text">Untuk acara keluarga, pengajian, dan acara sederhana yang tetap ingin terlihat rapi.</p>
+          <a href="#" class="btn btn--outline btn--block" data-wa-link="Halo admin Haji Jusuf Alat Pesta, saya tertarik Paket Praktis (Tenda + Kursi Futura). Boleh minta info harganya?">Tanya Harga</a>
+        </li>
+        <li class="package package--featured">
+          <p class="package__tag">Paket Lengkap · Paling Laris</p>
+          <h3 class="package__title">Tenda + Kursi Futura + Panggung</h3>
+          <p class="package__text">Untuk hajatan, pernikahan, dan acara besar yang butuh tampilan lengkap dan profesional.</p>
+          <a href="#" class="btn btn--light btn--block" data-wa-link="Halo admin Haji Jusuf Alat Pesta, saya tertarik Paket Lengkap (Tenda + Kursi Futura + Panggung). Boleh minta info harganya?">Tanya Harga</a>
+        </li>
+        <li class="package">
+          <p class="package__tag">Paket Custom</p>
+          <h3 class="package__title">Sesuai Kebutuhan Anda</h3>
+          <p class="package__text">Susun sendiri perlengkapan dan warna dekor. Kami bantu atur agar sesuai budget.</p>
+          <a href="kontak.html" class="btn btn--outline btn--block">Konsultasi Sekarang</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-label="Ajakan cek tanggal">
+    <div class="container">
+      <div class="cta-band__box">
+        <h2 class="cta-band__title">Sudah Pilih Perlengkapan?</h2>
+        <a href="kontak.html" class="btn btn--outline">Cek Tanggal</a>
+      </div>
+    </div>
+  </section>
+</main>

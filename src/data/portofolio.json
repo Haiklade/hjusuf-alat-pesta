@@ -1,0 +1,16 @@
+[
+  { "cat": "korporat", "caption": "Peresmian Masjid · Lippo Cikarang", "img": "assets/img/panggung-peresmian-masjid.webp", "w": 1600, "h": 1200, "alt": "Panggung peresmian masjid dengan dekorasi bunga taman" },
+  { "cat": "korporat", "caption": "HUT RI ke-81 · Pertamina Gas OWJA", "img": "assets/img/panggung-hut-ri.webp", "w": 1200, "h": 1600, "alt": "Panggung acara puncak HUT RI ke-81 dengan tenda merah-putih" },
+  { "cat": "keluarga", "caption": "Tenda Dekor Gold & Putih", "img": "assets/img/tenda-dekor-gold-putih.webp", "w": 1200, "h": 1600, "alt": "Tenda dekor gold-putih dengan meja bundar dan kursi futura" },
+  { "cat": "korporat", "caption": "HSE Award · Dekorasi Panggung", "img": "assets/img/dekorasi-bunga-panggung.webp", "w": 1600, "h": 1200, "alt": "Dekorasi bunga di depan panggung acara HSE Award" },
+  { "cat": "instansi", "caption": "Perayaan HUT RI · Gedung Instansi", "img": "assets/img/tenda-dekor-merah-putih-malam.webp", "w": 1600, "h": 1200, "alt": "Tenda dekor merah-putih dengan meja bundar di halaman gedung" },
+  { "cat": "keluarga", "caption": "Tenda Dekor Ungu & Putih", "img": "assets/img/tenda-dekor-ungu-putih.webp", "w": 1200, "h": 1600, "alt": "Tenda dekor ungu-putih dengan chandelier" },
+  { "cat": "korporat", "caption": "Seminar Economic Outlook", "img": "assets/img/seminar-meja-kursi-gold.webp", "w": 722, "h": 1280, "alt": "Set meja seminar bertaplak hitam dengan pita kursi gold" },
+  { "cat": "korporat", "caption": "Pameran Otomotif · Tenda Biru", "img": "assets/img/tenda-dekor-biru-putih.webp", "w": 1600, "h": 1200, "alt": "Tenda dekor biru-putih untuk pameran mobil" },
+  { "cat": "sekolah", "caption": "Acara Sekolah · Tenda Cream", "img": "assets/img/tenda-dekor-cream-sekolah.webp", "w": 1600, "h": 1200, "alt": "Tenda dekor cream di lapangan sekolah" },
+  { "cat": "instansi", "caption": "Upacara HUT RI · Ratusan Kursi", "img": "assets/img/tenda-merah-putih-kursi-futura.webp", "w": 1280, "h": 720, "alt": "Ratusan kursi futura di bawah tenda merah-putih" },
+  { "cat": "instansi", "caption": "Booth Bazar · Tenda Sarnafil", "img": "assets/img/tenda-sarnafil-booth.webp", "w": 1600, "h": 900, "alt": "Deretan tenda sarnafil dengan meja ber-rok merah" },
+  { "cat": "korporat", "caption": "Gala Dinner · Meja Bundar", "img": "assets/img/meja-bundar-kursi-futura-gold.webp", "w": 1600, "h": 900, "alt": "Meja bundar bertaplak putih dengan runner gold" },
+  { "cat": "korporat", "caption": "Photobooth HUT RI · Pertamina Gas", "img": "assets/img/photobooth-backdrop.webp", "w": 1200, "h": 1600, "alt": "Backdrop photobooth HUT RI dengan karpet merah" },
+  { "cat": "instansi", "caption": "Backdrop HUT RI · Gedung Jend. Ahmad Yani", "img": "assets/img/backdrop-hut-ri-gedung.webp", "w": 1600, "h": 900, "alt": "Backdrop Dirgahayu Republik Indonesia di depan gedung" }
+]
