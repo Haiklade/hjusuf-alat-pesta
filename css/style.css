@@ -29,7 +29,7 @@
   --container: 1180px;
   --gutter: clamp(20px, 4vw, 40px);
   --section-y: clamp(64px, 9vw, 112px);
-  --header-h: 84px;
+  --header-h: 96px;
 
   --ease: cubic-bezier(.2, .7, .2, 1);
   --t-fast: 180ms;
@@ -133,16 +133,10 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .header.is-scrolled { border-bottom-color: var(--c-line); }
 .header__inner { display: flex; align-items: center; gap: 32px; height: var(--header-h); }
 
-/* Logo: wordmark yang mengikuti logo asli (script biru + swoosh merah + ALAT PESTA) */
-.logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: var(--c-logo); }
-.logo__script { font-family: var(--f-script); font-size: 36px; line-height: .95; padding: 0 4px; }
-.logo__swoosh { width: 128px; height: 9px; margin-top: 6px; color: var(--c-red); }
-.logo__sub {
-  display: flex; align-items: center; gap: 6px; margin-top: 4px;
-  font-size: 9.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
-}
-.logo__sub::before, .logo__sub::after { content: ""; width: 12px; height: 1.5px; background: currentColor; }
-.logo--light { color: var(--c-white); }
+/* Logo: file logo asli (latar transparan); versi terang untuk footer navy */
+.logo { display: inline-flex; flex-shrink: 0; line-height: 0; }
+.logo__img { height: 80px; width: auto; }
+.footer__brand .logo__img { height: 88px; }
 
 .nav { margin-left: auto; }
 .nav__list { display: flex; gap: 30px; }
@@ -592,13 +586,12 @@ a.card__label:hover { background: #e3e8ef; }
 }
 
 @media (max-width: 900px) {
-  :root { --header-h: 72px; }
+  :root { --header-h: 76px; }
   .nav-toggle { display: grid; }
   .header__actions { margin-left: auto; }
   .header__wishlist-text { display: none; }
   .header__wishlist { padding: 0 12px; }
-  .logo__script { font-size: 30px; }
-  .logo__swoosh { width: 104px; }
+  .logo__img { height: 62px; }
   .nav {
     position: fixed; top: var(--header-h); left: 0; right: 0; z-index: var(--z-header);
     background: var(--c-white); border-bottom: 1px solid var(--c-line);
