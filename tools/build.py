@@ -23,6 +23,7 @@ Sintaks di dalam src/pages/*.html:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -155,6 +156,14 @@ def render_videos(items: list[dict], variant: str) -> str:
     return "\n".join(out)
 
 
+def asset_version(rel_path: str) -> str:
+    """Hash pendek isi file, dipakai sebagai ?v= agar browser HP tidak memakai CSS/JS lama dari cache."""
+    file = ROOT / rel_path
+    if not file.is_file():
+        sys.exit(f"[build] File aset tidak ditemukan: {rel_path}")
+    return hashlib.sha1(file.read_bytes()).hexdigest()[:8]
+
+
 def build(preview: bool = False) -> None:
     """Bangun seluruh halaman dari src/pages ke root project.
 
@@ -163,6 +172,8 @@ def build(preview: bool = False) -> None:
     """
     robots = '\n  <meta name="robots" content="noindex, nofollow">' if preview else ""
     head, header, footer = (read(PARTIALS / f) for f in ("head.html", "header.html", "footer.html"))
+    head = head.replace("{{v_css}}", asset_version("css/style.css"))
+    footer = footer.replace("{{v_js}}", asset_version("js/main.js"))
     renderers = {
         "catalog": lambda v: render_catalog(load_json("katalog.json"), v),
         "gallery": lambda v: render_gallery(load_json("portofolio.json"), v),
