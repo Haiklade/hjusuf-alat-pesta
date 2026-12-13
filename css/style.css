@@ -594,6 +594,7 @@ a.card__label:hover { background: #e3e8ef; }
 @media (max-width: 900px) {
   :root { --header-h: 72px; }
   .nav-toggle { display: grid; }
+  .header__actions { margin-left: auto; }
   .header__wishlist-text { display: none; }
   .header__wishlist { padding: 0 12px; }
   .logo__script { font-size: 30px; }
@@ -610,7 +611,7 @@ a.card__label:hover { background: #e3e8ef; }
   .nav__link[aria-current="page"] { border-left: 3px solid var(--c-red); padding-left: 12px; }
 
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero__media { min-height: 0; aspect-ratio: 4 / 3.4; }
+  .hero__media { min-height: 0; aspect-ratio: 4 / 3.4; max-height: 52vh; width: 100%; }
   .hero__panel { padding: 44px var(--gutter) 52px; }
 
   .feature__grid, .booking__grid, .contact__grid { grid-template-columns: 1fr; }
