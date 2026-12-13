@@ -7,7 +7,7 @@
 /* ---------- Design tokens ---------- */
 :root {
   /* Brand */
-  --c-navy: #0f2a4f;         /* permukaan gelap: topbar, hero, footer, tombol */
+  --c-navy: #0f2a4f;         /* permukaan gelap: hero, footer, tombol */
   --c-navy-2: #1a3a66;       /* hover tombol gelap */
   --c-blue: #2f6bc0;         /* biru logo (kontras 5.3:1 di atas putih) */
   --c-red: #e0435a;          /* garis swoosh logo: hanya aksen tipis */
@@ -63,7 +63,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 [hidden] { display: none !important; }
 
 :focus-visible { outline: 2px solid var(--c-blue); outline-offset: 3px; }
-.hero :focus-visible, .footer :focus-visible, .topbar :focus-visible, .package--featured :focus-visible { outline-color: var(--c-white); }
+.hero :focus-visible, .footer :focus-visible, .package--featured :focus-visible { outline-color: var(--c-white); }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -110,19 +110,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .icon-btn:hover { opacity: .65; }
 
-/* ---------- Top bar ---------- */
-.topbar { background: var(--c-navy); color: var(--c-white); font-size: 12px; }
-.topbar__inner { display: flex; align-items: center; justify-content: space-between; min-height: 36px; }
-.topbar__social, .footer__social { display: flex; gap: 4px; }
-.topbar__social a {
-  display: inline-grid; place-items: center; width: 32px; height: 32px; transition: opacity var(--t-fast);
-}
-.topbar__social a:hover { opacity: .65; }
-.topbar__social .icon { width: 15px; height: 15px; }
-.topbar__links { display: flex; gap: 22px; margin-left: auto; }
-.topbar__link { font-weight: 600; letter-spacing: .08em; padding: 8px 0; transition: opacity var(--t-fast); }
-.topbar__link:hover { opacity: .7; }
-.topbar__link--strong { text-transform: uppercase; }
+.footer__social { display: flex; gap: 4px; }
 
 /* ---------- Header ---------- */
 .header {
@@ -139,6 +127,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .footer__brand .logo__img { height: 88px; }
 
 .nav { margin-left: auto; }
+.nav__contact { display: none; } /* hanya di menu HP/tablet */
 .nav__list { display: flex; gap: 30px; }
 .nav__link {
   position: relative; display: inline-block; padding: 8px 0;
@@ -602,6 +591,12 @@ a.card__label:hover { background: #e3e8ef; }
   .nav__link { display: block; padding: 14px 0; border-bottom: 1px solid var(--c-line); }
   .nav__link::after { display: none; }
   .nav__link[aria-current="page"] { border-left: 3px solid var(--c-red); padding-left: 12px; }
+  .nav__contact { display: grid; gap: 6px; margin-top: 20px; }
+  .nav__phone {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px;
+    font-weight: 600; letter-spacing: .06em; color: var(--c-navy);
+  }
+  .nav__phone .icon { width: 18px; height: 18px; color: var(--c-blue); }
 
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero__media { min-height: 0; aspect-ratio: 4 / 3.4; max-height: 52vh; width: 100%; }
@@ -627,8 +622,6 @@ a.card__label:hover { background: #e3e8ef; }
 }
 
 @media (max-width: 640px) {
-  .topbar__social { display: none; }
-  .topbar__links { margin: 0 auto; }
   .usp__grid { grid-template-columns: 1fr; }
   .usp__item, .usp__item + .usp__item { padding: 16px 0; border-left: 0; }
   .usp__item + .usp__item { border-top: 1px solid var(--c-line); }

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Yellowtail&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/tenda-dekor-gold-putih.webp">
-  <link rel="stylesheet" href="css/style.css?v=21caf71a">
+  <link rel="stylesheet" href="css/style.css?v=82d9ae23">
 
   <!-- Data bisnis untuk Google (SEO lokal) -->
   <script type="application/ld+json">
@@ -81,17 +81,6 @@
 
 <a class="skip-link" href="#main">Langsung ke konten</a>
 
-<!-- ===== Top bar ===== -->
-<div class="topbar">
-  <div class="container topbar__inner">
-    <div class="topbar__social" data-social-list aria-label="Media sosial"></div>
-    <div class="topbar__links">
-      <a href="tel:+6281574900798" class="topbar__link">+62 815-7490-0798</a>
-      <a href="kontak.html" class="topbar__link topbar__link--strong">Cek Tanggal</a>
-    </div>
-  </div>
-</div>
-
 <!-- ===== Header ===== -->
 <header class="header" data-header>
   <div class="container header__inner">
@@ -107,6 +96,15 @@
         <li><a href="faq.html" class="nav__link" data-nav="faq">FAQ</a></li>
         <li><a href="kontak.html" class="nav__link" data-nav="kontak">Kontak</a></li>
       </ul>
+      <!-- Kontak cepat: hanya tampil di menu HP/tablet -->
+      <div class="nav__contact">
+        <a href="kontak.html" class="btn btn--dark btn--block">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Cek Tanggal
+        </a>
+        <a href="tel:+6281574900798" class="nav__phone">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> +62 815-7490-0798
+        </a>
+      </div>
     </nav>
 
     <div class="header__actions">
