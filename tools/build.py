@@ -1,11 +1,11 @@
 """
-Build website statis Haji Jusuf Alat Pesta.
+Build website statis H. Jusuf Alat Pesta.
 
 Menggabungkan src/partials + src/pages + src/data menjadi file .html siap upload
-di folder root project. Jalankan dari mana saja:
+di folder root project, plus sitemap.xml dan robots.txt. Jalankan dari mana saja:
 
-    python tools/build.py             # versi final (untuk domain asli)
-    python tools/build.py --preview   # versi preview: disembunyikan dari Google (noindex)
+    python tools/build.py             # versi final (domain hjusufalatpesta.com, boleh diindeks Google)
+    python tools/build.py --preview   # versi preview GitHub Pages: disembunyikan dari Google (noindex)
 
 Sintaks di dalam src/pages/*.html:
     <!-- meta
@@ -13,16 +13,25 @@ Sintaks di dalam src/pages/*.html:
     description: Deskripsi untuk Google
     nav: tentang            (menu yang aktif; kosongkan untuk beranda)
     preload: assets/img/x.webp
+    robots: noindex         (opsional, mis. halaman 404)
+    base: site              (opsional, pakai <base href> agar aset tetap benar di URL bertingkat)
     -->
     {{> nama-partial}}      sisipkan src/partials/nama-partial.html
-    {{catalog:carousel}}    kartu katalog untuk carousel beranda
-    {{catalog:grid}}        kartu katalog lengkap dengan deskripsi
+    {{catalog:carousel}}    kartu katalog utama untuk carousel beranda
+    {{catalog:grid}}        kartu katalog utama dengan deskripsi
+    {{catalog:compact}}     item "juga tersedia" (tenda roder, sarnafil, taman)
     {{gallery:all}}         seluruh foto portofolio (dengan lightbox)
     {{gallery:teaser}}      3 foto pilihan untuk beranda
     {{video:all}}           seluruh video galeri (diputar saat diklik)
+    {{faq:list}}            daftar tanya-jawab dari src/data/faq.json
+    {{faq:schema}}          data FAQPage untuk Google
+
+Gambar: setiap assets/img/x.webp yang punya pasangan x-800.webp otomatis
+mendapat srcset, jadi HP mengunduh versi 800 px.
 """
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
 import re
@@ -36,12 +45,27 @@ PARTIALS = SRC / "partials"
 PAGES = SRC / "pages"
 DATA = SRC / "data"
 
-DEFAULT_PRELOAD = "assets/img/tenda-dekor-gold-putih.webp"
-TEASER_INDEXES = (0, 1, 3)  # foto portofolio yang tampil di beranda
+SITE_URL = "https://hjusufalatpesta.com/"
+PREVIEW_BASE = "/hjusuf-alat-pesta/"          # path GitHub Pages untuk versi preview
+DEFAULT_PRELOAD = "assets/img/akad-kredit-serut-merah-putih.webp"
+DEFAULT_SIZES = "(max-width: 900px) 100vw, 50vw"
+# foto portofolio yang tampil di beranda (nama file, dipilih yang tanpa nama klien terbaca)
+TEASER_IMAGES = ("roder-layar-led", "roder-seminar", "tenda-merah-putih-kursi-futura")
+SMALL_SUFFIX = "-800"
+
+SIZES = {
+    "carousel": "(max-width: 640px) 78vw, (max-width: 1024px) 45vw, 360px",
+    "grid": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px",
+    "compact": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px",
+    "gallery": "(max-width: 1180px) 33vw, 380px",
+    "teaser": "(max-width: 640px) 100vw, 33vw",
+}
 
 META_RE = re.compile(r"\A\s*<!--\s*meta\s*(.*?)-->", re.S)
 INCLUDE_RE = re.compile(r"\{\{>\s*([\w-]+)\s*\}\}")
-TOKEN_RE = re.compile(r"\{\{(catalog|gallery|video):(\w+)\}\}")
+TOKEN_RE = re.compile(r"\{\{(catalog|gallery|video|faq):(\w+)\}\}")
+IMG_RE = re.compile(r"<img\b[^>]*>")
+TAG_RE = re.compile(r"<[^>]+>")
 
 
 def read(path: Path) -> str:
@@ -73,6 +97,83 @@ def parse_meta(source: str) -> tuple[dict[str, str], str]:
     return meta, source[match.end():]
 
 
+# ---------- Gambar ----------
+
+def webp_size(rel_path: str) -> tuple[int, int]:
+    """Baca lebar & tinggi WebP langsung dari header file (tanpa library tambahan)."""
+    file = ROOT / rel_path
+    try:
+        head = file.read_bytes()[:40]
+    except FileNotFoundError:
+        sys.exit(f"[build] Gambar tidak ditemukan: {rel_path}")
+    if head[:4] != b"RIFF" or head[8:12] != b"WEBP":
+        sys.exit(f"[build] Bukan file WebP: {rel_path}")
+    kind = head[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(head[24:27], "little"), 1 + int.from_bytes(head[27:30], "little")
+    if kind == b"VP8 ":
+        return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
+    if kind == b"VP8L":
+        b0, b1, b2, b3 = head[21:25]
+        return 1 + (((b1 & 0x3F) << 8) | b0), 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6))
+    sys.exit(f"[build] Format WebP tidak dikenal: {rel_path}")
+
+
+def small_variant(src: str) -> str | None:
+    """Path versi 800 px (x-800.webp) bila ada."""
+    if not src.startswith("assets/img/") or not src.endswith(".webp"):
+        return None
+    small = src[:-5] + SMALL_SUFFIX + ".webp"
+    return small if (ROOT / small).is_file() else None
+
+
+def srcset_for(src: str) -> str | None:
+    """Nilai srcset (800 px + ukuran asli) untuk satu gambar."""
+    small = small_variant(src)
+    if not small:
+        return None
+    return f"{small} 800w, {src} {webp_size(src)[0]}w"
+
+
+def img_tag(src: str, alt: str, sizes: str, extra: str = 'loading="lazy"') -> str:
+    """Tag <img> lengkap: dimensi asli (mencegah layout shift) + srcset bila ada."""
+    w, h = webp_size(src)
+    srcset = srcset_for(src)
+    responsive = f' srcset="{srcset}" sizes="{sizes}"' if srcset else ""
+    return f'<img src="{src}"{responsive} alt="{escape(alt)}" width="{w}" height="{h}" {extra}>'
+
+
+def add_srcset(html: str) -> str:
+    """Lengkapi <img> tulisan tangan: width/height asli (cegah layout shift) dan srcset 800 px."""
+    def repl(match: re.Match) -> str:
+        tag = match.group(0)
+        src = re.search(r'\ssrc="(assets/img/[^"]+\.webp)"', tag)
+        if not src:
+            return tag
+        path = src.group(1)
+        extra = ""
+        if "width=" not in tag:
+            w, h = webp_size(path)
+            extra += f' width="{w}" height="{h}"'
+        srcset = None if "srcset=" in tag else srcset_for(path)
+        if srcset:
+            extra += f' srcset="{srcset}"' + ("" if "sizes=" in tag else f' sizes="{DEFAULT_SIZES}"')
+        return tag.replace(f'src="{path}"', f'src="{path}"{extra}', 1)
+    return IMG_RE.sub(repl, html)
+
+
+def preload_link(body: str, src: str) -> str:
+    """<link rel=preload> yang cocok dengan srcset gambar pertama (agar tidak unduh dua kali)."""
+    tag = next((t for t in IMG_RE.findall(body) if f'src="{src}"' in t), "")
+    srcset = re.search(r'srcset="([^"]+)"', tag)
+    sizes = re.search(r'sizes="([^"]+)"', tag)
+    if srcset and sizes:
+        return f'<link rel="preload" as="image" href="{src}" imagesrcset="{srcset.group(1)}" imagesizes="{sizes.group(1)}">'
+    return f'<link rel="preload" as="image" href="{src}">'
+
+
+# ---------- Komponen dari data ----------
+
 def heart_button(item: dict) -> str:
     """Tombol simpan ke wishlist (dipakai semua kartu katalog)."""
     return (
@@ -83,34 +184,27 @@ def heart_button(item: dict) -> str:
 
 
 def render_catalog(items: list[dict], variant: str) -> str:
-    """Render kartu katalog: 'carousel' (beranda) atau 'grid' (halaman katalog)."""
+    """Render kartu katalog: 'carousel' (beranda), 'grid' (utama) atau 'compact' (juga tersedia)."""
+    if variant not in SIZES or variant in ("gallery", "teaser"):
+        sys.exit(f"[build] Varian katalog tidak dikenal: {variant}")
+    group = "tersedia" if variant == "compact" else "utama"
     cards = []
-    for item in items:
+    for item in (i for i in items if i.get("group", "utama") == group):
         name = escape(item["name"])
-        img = (
-            f'<img src="{item["img"]}" alt="{escape(item["alt"])}" '
-            f'width="{item["w"]}" height="{item["h"]}" loading="lazy">'
-        )
+        media = f'<div class="card__media">{img_tag(item["img"], item["alt"], SIZES[variant])}{heart_button(item)}</div>'
+        price = f'<p class="card__price">{escape(item["price"])}</p>'
         if variant == "carousel":
-            label = (
-                f'<a href="katalog.html#{item["id"]}" class="card__label">'
-                f'<h3 class="card__title">{name}</h3>'
-                f'<p class="card__price">{escape(item["price"])}</p></a>'
-            )
             cards.append(
-                f'<li class="card" data-item="{item["id"]}" data-name="{name}">'
-                f'<div class="card__media">{img}{heart_button(item)}</div>{label}</li>'
-            )
-        elif variant == "grid":
-            cards.append(
-                f'<li class="card card--grid" id="{item["id"]}" data-item="{item["id"]}" data-name="{name}">'
-                f'<div class="card__media">{img}{heart_button(item)}</div>'
-                f'<div class="card__label"><h3 class="card__title">{name}</h3>'
-                f'<p class="card__price">{escape(item["price"])}</p></div>'
-                f'<p class="card__desc">{escape(item["desc"])}</p></li>'
+                f'<li class="card" data-item="{item["id"]}" data-name="{name}">{media}'
+                f'<a href="katalog.html#{item["id"]}" class="card__label"><h3 class="card__title">{name}</h3>{price}</a></li>'
             )
         else:
-            sys.exit(f"[build] Varian katalog tidak dikenal: {variant}")
+            modifier = " card--compact" if variant == "compact" else ""
+            cards.append(
+                f'<li class="card card--grid{modifier}" id="{item["id"]}" data-item="{item["id"]}" data-name="{name}">{media}'
+                f'<div class="card__label"><h3 class="card__title">{name}</h3>{price}</div>'
+                f'<p class="card__desc">{escape(item["desc"])}</p></li>'
+            )
     return "\n".join(cards)
 
 
@@ -122,15 +216,19 @@ def render_gallery(items: list[dict], variant: str) -> str:
             out.append(
                 f'<li class="gallery__item" data-cat="{it["cat"]}">'
                 '<button type="button" class="gallery__btn" data-lightbox>'
-                f'<img src="{it["img"]}" alt="{escape(it["alt"])}" width="{it["w"]}" height="{it["h"]}" loading="lazy">'
+                f'{img_tag(it["img"], it["alt"], SIZES["gallery"])}'
                 f'<span class="gallery__cap">{escape(it["caption"])}</span></button></li>'
             )
     elif variant == "teaser":
-        for index in TEASER_INDEXES:
-            it = items[index]
+        by_name = {Path(it["img"]).stem: it for it in items}
+        missing = [name for name in TEASER_IMAGES if name not in by_name]
+        if missing:
+            sys.exit(f"[build] Foto teaser tidak ada di portofolio.json: {', '.join(missing)}")
+        for name in TEASER_IMAGES:
+            it = by_name[name]
             out.append(
                 f'<li class="teaser__item"><a href="portofolio.html#{it["cat"]}" class="teaser__link">'
-                f'<img src="{it["img"]}" alt="{escape(it["alt"])}" width="{it["w"]}" height="{it["h"]}" loading="lazy">'
+                f'{img_tag(it["img"], it["alt"], SIZES["teaser"])}'
                 f'<span class="teaser__cap">{escape(it["caption"])}</span></a></li>'
             )
     else:
@@ -156,6 +254,32 @@ def render_videos(items: list[dict], variant: str) -> str:
     return "\n".join(out)
 
 
+def render_faq(items: list[dict], variant: str) -> str:
+    """Render FAQ: 'list' (details/summary) atau 'schema' (JSON-LD FAQPage)."""
+    if variant == "list":
+        return "\n".join(
+            f'        <details class="faq__item">\n'
+            f'          <summary>{escape(it["q"])}</summary>\n'
+            f'          <p>{it["a"]}</p>\n'
+            f'        </details>'
+            for it in items
+        )
+    if variant == "schema":
+        data = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": it["q"],
+                 "acceptedAnswer": {"@type": "Answer", "text": TAG_RE.sub("", it["a"])}}
+                for it in items
+            ],
+        }
+        return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>"
+    sys.exit(f"[build] Varian FAQ tidak dikenal: {variant}")
+
+
+# ---------- File pendukung ----------
+
 def asset_version(rel_path: str) -> str:
     """Hash pendek isi file, dipakai sebagai ?v= agar browser HP tidak memakai CSS/JS lama dari cache."""
     file = ROOT / rel_path
@@ -164,37 +288,64 @@ def asset_version(rel_path: str) -> str:
     return hashlib.sha1(file.read_bytes()).hexdigest()[:8]
 
 
+def write_seo_files(paths: list[str]) -> None:
+    """Tulis sitemap.xml & robots.txt untuk domain asli."""
+    today = dt.date.today().isoformat()
+    urls = "\n".join(
+        f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{today}</lastmod></url>" for p in paths
+    )
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n</urlset>\n",
+        encoding="utf-8",
+    )
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8"
+    )
+
+
 def build(preview: bool = False) -> None:
     """Bangun seluruh halaman dari src/pages ke root project.
 
     preview=True menambahkan meta robots noindex agar link preview
     tidak diindeks Google dan tidak bersaing dengan domain asli.
     """
-    robots = '\n  <meta name="robots" content="noindex, nofollow">' if preview else ""
     head, header, footer = (read(PARTIALS / f) for f in ("head.html", "header.html", "footer.html"))
     head = head.replace("{{v_css}}", asset_version("css/style.css"))
     footer = footer.replace("{{v_js}}", asset_version("js/main.js"))
+    faq = load_json("faq.json")
     renderers = {
         "catalog": lambda v: render_catalog(load_json("katalog.json"), v),
         "gallery": lambda v: render_gallery(load_json("portofolio.json"), v),
         "video": lambda v: render_videos(load_json("video.json"), v),
+        "faq": lambda v: render_faq(faq, v),
     }
 
     pages = sorted(PAGES.glob("*.html"))
     if not pages:
         sys.exit("[build] Tidak ada halaman di src/pages")
 
+    sitemap_paths = []
     for page in pages:
         meta, body = parse_meta(read(page))
         body = INCLUDE_RE.sub(lambda m: read(PARTIALS / f"{m.group(1)}.html"), body)
         body = TOKEN_RE.sub(lambda m: renderers[m.group(1)](m.group(2)), body)
+        body = add_srcset(body)
+
+        page_robots = "noindex, nofollow" if preview else meta.get("robots", "")
+        robots = f'\n  <meta name="robots" content="{page_robots}">' if page_robots else ""
+        if meta.get("base") == "site":
+            robots += f'\n  <base href="{PREVIEW_BASE if preview else "/"}">'
 
         path = "" if page.name == "index.html" else page.name
+        if "noindex" not in meta.get("robots", ""):
+            sitemap_paths.append(path)
         page_head = (
-            head.replace("{{title}}", escape(meta.get("title", "Haji Jusuf Alat Pesta")))
+            head.replace("{{title}}", escape(meta.get("title", "H. Jusuf Alat Pesta")))
             .replace("{{description}}", escape(meta.get("description", "")))
             .replace("{{path}}", path)
-            .replace("{{preload}}", meta.get("preload", DEFAULT_PRELOAD))
+            .replace("{{preload}}", preload_link(body, meta.get("preload", DEFAULT_PRELOAD)))
             .replace("{{robots}}", robots)
         )
 
@@ -206,13 +357,21 @@ def build(preview: bool = False) -> None:
                 sys.exit(f"[build] Menu '{nav}' tidak ada di header ({page.name})")
             page_header = header.replace(marker, f'{marker} aria-current="page"')
 
-        html = page_head + page_header + body.strip() + "\n" + footer
+        html = page_head + add_srcset(page_header) + body.strip() + "\n" + add_srcset(footer)
         leftover = re.findall(r"\{\{[^}]+\}\}", html)
         if leftover:
             sys.exit(f"[build] Placeholder belum terisi di {page.name}: {leftover}")
 
         (ROOT / page.name).write_text(html, encoding="utf-8")
         print(f"[build] {page.name:<16} OK")
+
+    write_seo_files(sitemap_paths)
+    print(f"[build] sitemap.xml      {len(sitemap_paths)} halaman")
+    drafts = [it["q"] for it in faq if it.get("draft")]
+    if drafts:
+        print(f"[build] Catatan: {len(drafts)} jawaban FAQ masih draft (perlu konfirmasi pemilik):")
+        for q in drafts:
+            print(f"          - {q}")
     print("[build] Mode:", "PREVIEW (noindex)" if preview else "FINAL")
 
 
