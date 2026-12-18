@@ -1,6 +1,16 @@
 [
-  { "src": "assets/video/tenda-dekor-hitam-gold.mp4", "poster": "assets/video/tenda-dekor-hitam-gold.webp", "caption": "Tenda Dekor Hitam & Gold · Gala Malam", "w": 478, "h": 850 },
-  { "src": "assets/video/tenda-biru-putih-kursi.mp4", "poster": "assets/video/tenda-biru-putih-kursi.webp", "caption": "Tenda Biru & Putih · Ratusan Kursi", "w": 720, "h": 1280 },
-  { "src": "assets/video/kursi-merah-ratusan.mp4", "poster": "assets/video/kursi-merah-ratusan.webp", "caption": "Kursi Futura Merah · Acara Malam", "w": 576, "h": 1024 },
-  { "src": "assets/video/tenda-merah-putih-area-luas.mp4", "poster": "assets/video/tenda-merah-putih-area-luas.webp", "caption": "Tenda Merah & Putih · Area Luas", "w": 576, "h": 1024 }
+  { "src": "assets/video/groundbreaking-tenda-taman.mp4", "poster": "assets/video/groundbreaking-tenda-taman.webp", "caption": "Groundbreaking Ceremony · tenda, taman, kursi cover", "w": 478, "h": 850 },
+  { "src": "assets/video/tenda-dekor-hitam-gold.mp4", "poster": "assets/video/tenda-dekor-hitam-gold.webp", "caption": "Acara Malam · tenda roder hitam-gold, panggung", "w": 478, "h": 850 },
+  { "src": "assets/video/taman-groundbreaking.mp4", "poster": "assets/video/taman-groundbreaking.webp", "caption": "Groundbreaking · landscape taman", "w": 720, "h": 1280 },
+  { "src": "assets/video/serut-biru-putih-malam.mp4", "poster": "assets/video/serut-biru-putih-malam.webp", "caption": "Acara Malam · tenda serut biru-putih, meja tamu", "w": 478, "h": 850 },
+  { "src": "assets/video/aula-taman-indoor.mp4", "poster": "assets/video/aula-taman-indoor.webp", "caption": "Acara di Aula · landscape taman indoor", "w": 478, "h": 850 },
+  { "src": "assets/video/tenda-biru-putih-kursi.mp4", "poster": "assets/video/tenda-biru-putih-kursi.webp", "caption": "Acara Outdoor · tenda biru-putih, ratusan kursi futura", "w": 720, "h": 1280 },
+  { "src": "assets/video/kursi-merah-ratusan.mp4", "poster": "assets/video/kursi-merah-ratusan.webp", "caption": "Acara Malam · ratusan kursi futura merah", "w": 576, "h": 1024 },
+  { "src": "assets/video/tenda-merah-putih-area-luas.mp4", "poster": "assets/video/tenda-merah-putih-area-luas.webp", "caption": "Acara Malam · tenda merah-putih bentang luas", "w": 576, "h": 1024 },
+  { "src": "assets/video/taman-indoor-festival-sekolah.mp4", "poster": "assets/video/taman-indoor-festival-sekolah.webp", "caption": "Festival Sekolah · landscape taman indoor, panggung", "w": 720, "h": 1280 },
+  { "src": "assets/video/taman-indoor-wisuda.mp4", "poster": "assets/video/taman-indoor-wisuda.webp", "caption": "Wisuda Sekolah · landscape taman, panggung", "w": 720, "h": 1280 },
+  { "src": "assets/video/taman-outdoor-wisuda-drive-thru.mp4", "poster": "assets/video/taman-outdoor-wisuda-drive-thru.webp", "caption": "Wisuda Drive-Thru · taman outdoor, tenda", "w": 720, "h": 1280 },
+  { "src": "assets/video/taman-outdoor-area-tamu.mp4", "poster": "assets/video/taman-outdoor-area-tamu.webp", "caption": "Wisuda Sekolah · taman outdoor, area tamu", "w": 720, "h": 1280 },
+  { "src": "assets/video/taman-bunga-pot.mp4", "poster": "assets/video/taman-bunga-pot.webp", "caption": "Acara Sekolah · bunga pot dan taman", "w": 720, "h": 1280 },
+  { "src": "assets/video/taman-outdoor-graduation.mp4", "poster": "assets/video/taman-outdoor-graduation.webp", "caption": "Graduation Day · landscape taman outdoor", "w": 720, "h": 1280 }
 ]
