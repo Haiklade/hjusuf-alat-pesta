@@ -1,83 +1,101 @@
 [
   {
-    "id": "tenda-dekor",
-    "name": "Tenda Dekor Plafon",
+    "id": "tenda-plafon",
+    "group": "utama",
+    "name": "Tenda Plafon",
     "price": "Tanya harga",
-    "img": "assets/img/tenda-dekor-gold-putih.webp",
-    "w": 1200, "h": 1600,
-    "alt": "Tenda dekor plafon gold-putih dengan meja bundar dan kursi futura",
-    "desc": "Tenda dengan plafon kain berlipat dan tirai samping. Warna kain bisa disesuaikan tema acara."
+    "img": "assets/img/plafon-merah-putih-jalur-masuk.webp",
+    "alt": "Tenda plafon merah-putih dengan kain atap dibentang rata di jalur masuk gedung",
+    "desc": "Atap kain dibentang rata dengan tirai samping. Tersedia putih, biru-putih, biru dongker, merah-putih, peach, dan putih-gold."
   },
   {
-    "id": "tenda-sarnafil",
-    "name": "Tenda Sarnafil",
+    "id": "tenda-serut",
+    "group": "utama",
+    "name": "Tenda Serut",
     "price": "Tanya harga",
-    "img": "assets/img/tenda-sarnafil-booth.webp",
-    "w": 1600, "h": 900,
-    "alt": "Tenda sarnafil kerucut putih untuk booth bazar",
-    "desc": "Tenda kerucut putih untuk booth makanan, bazar, pameran, dan meja registrasi."
+    "img": "assets/img/tenda-dekor-gold-putih.webp",
+    "alt": "Tenda serut putih-gold dengan kain plafon berlipat, round table, dan kursi futura",
+    "desc": "Plafon kain berlipat untuk tampilan yang lebih mewah. Tersedia putih-gold, merah-putih, biru-putih, ungu-putih, dan hijau-merah-putih."
+  },
+  {
+    "id": "round-table",
+    "group": "utama",
+    "name": "Round Table & Taplak",
+    "price": "Tanya harga",
+    "img": "assets/img/meja-bundar-kursi-futura-gold.webp",
+    "alt": "Round table bertaplak putih dengan runner gold dan kursi cover",
+    "desc": "Meja bundar lengkap dengan taplak dan runner untuk jamuan, gala dinner, dan resepsi."
+  },
+  {
+    "id": "meja-kotak",
+    "group": "utama",
+    "name": "Meja Kotak & Rok Meja",
+    "price": "Tanya harga",
+    "img": "assets/img/plafon-putih-meja-kotak.webp",
+    "alt": "Barisan meja kotak berok putih di atas karpet merah",
+    "desc": "Meja kotak bertaplak dan berok untuk registrasi, seminar, prasmanan, dan pameran."
   },
   {
     "id": "kursi-futura",
-    "name": "Kursi Futura + Cover",
+    "group": "utama",
+    "name": "Kursi Futura & Cover",
     "price": "Tanya harga",
-    "img": "assets/img/tenda-merah-putih-kursi-futura.webp",
-    "w": 1280, "h": 720,
-    "alt": "Barisan kursi futura bercover putih di bawah tenda merah-putih",
-    "desc": "Kursi futura bersih dengan cover putih, bisa ditambah pita sesuai warna dekor."
+    "img": "assets/img/aula-besar-kursi-cover.webp",
+    "alt": "Ratusan kursi futura bercover putih dengan pita hijau di aula besar",
+    "desc": "Kursi futura dengan cover putih dan pita sesuai warna acara, siap untuk ratusan tamu."
   },
   {
-    "id": "meja-bundar",
-    "name": "Meja Bundar & Taplak",
+    "id": "sofa",
+    "group": "utama",
+    "name": "Sofa",
     "price": "Tanya harga",
-    "img": "assets/img/meja-bundar-kursi-futura-gold.webp",
-    "w": 1600, "h": 900,
-    "alt": "Meja bundar bertaplak putih dengan runner gold dan rangkaian bunga",
-    "desc": "Meja bundar lengkap dengan taplak dan runner untuk jamuan dan gala dinner."
+    "img": "assets/img/sofa-putih.webp",
+    "alt": "Barisan sofa putih untuk area tamu kehormatan",
+    "desc": "Sofa putih untuk area VIP, tamu kehormatan, dan sesi talkshow di atas panggung."
   },
   {
-    "id": "panggung",
-    "name": "Panggung & Karpet",
+    "id": "karpet",
+    "group": "utama",
+    "name": "Karpet",
     "price": "Tanya harga",
-    "img": "assets/img/panggung-hut-ri.webp",
-    "w": 1200, "h": 1600,
-    "alt": "Panggung karpet merah dengan tenda merah-putih dan backdrop acara",
-    "desc": "Panggung kokoh berlapis karpet merah untuk sambutan, peresmian, dan hiburan."
+    "img": "assets/img/serut-biru-putih-lorong-karpet.webp",
+    "alt": "Karpet biru di lorong tenda serut biru-putih",
+    "desc": "Karpet merah dan biru untuk jalur tamu, area panggung, dan lantai tenda."
   },
   {
-    "id": "dekorasi-bunga",
-    "name": "Dekorasi Bunga",
+    "id": "panggung-backdrop",
+    "group": "utama",
+    "name": "Panggung & Backdrop",
+    "price": "Tanya harga",
+    "img": "assets/img/panggung-podium-gold-putih.webp",
+    "alt": "Panggung berkarpet merah dengan podium dan backdrop kain gold-putih",
+    "desc": "Panggung berlapis karpet dengan rok panggung, backdrop, dan podium untuk sambutan, peresmian, dan hiburan."
+  },
+  {
+    "id": "tenda-roder",
+    "group": "tersedia",
+    "name": "Tenda Roder",
+    "price": "Tanya harga",
+    "img": "assets/img/roder-layar-led.webp",
+    "alt": "Interior tenda roder bentang lebar dengan layar LED",
+    "desc": "Tenda bentang lebar tanpa tiang tengah untuk acara besar, seminar, dan gathering."
+  },
+  {
+    "id": "tenda-sarnafil",
+    "group": "tersedia",
+    "name": "Tenda Sarnafil",
+    "price": "Tanya harga",
+    "img": "assets/img/tenda-sarnafil-booth.webp",
+    "alt": "Deretan tenda sarnafil kerucut putih untuk booth bazar",
+    "desc": "Tenda kerucut untuk booth, bazar, pameran, dan meja registrasi."
+  },
+  {
+    "id": "landscape-taman",
+    "group": "tersedia",
+    "name": "Landscape / Taman",
     "price": "Tanya harga",
     "img": "assets/img/dekorasi-bunga-panggung.webp",
-    "w": 1600, "h": 1200,
-    "alt": "Dekorasi bunga taman tropis di depan panggung dengan tiang stanchion berhias melati",
-    "desc": "Taman bunga di depan panggung, rangkaian meja, dan tiang stanchion berhias melati."
-  },
-  {
-    "id": "backdrop",
-    "name": "Backdrop & Photobooth",
-    "price": "Tanya harga",
-    "img": "assets/img/photobooth-backdrop.webp",
-    "w": 1200, "h": 1600,
-    "alt": "Backdrop photobooth dengan alas karpet merah",
-    "desc": "Rangka backdrop untuk banner acara dan sudut foto tamu, dengan alas karpet."
-  },
-  {
-    "id": "meja-seminar",
-    "name": "Set Meja Seminar",
-    "price": "Tanya harga",
-    "img": "assets/img/seminar-meja-kursi-gold.webp",
-    "w": 722, "h": 1280,
-    "alt": "Meja seminar bertaplak hitam dengan runner dan pita kursi gold",
-    "desc": "Meja panjang bertaplak dan kursi berpita untuk seminar, rapat, dan pelatihan."
-  },
-  {
-    "id": "misty-fan",
-    "name": "Misty Fan & Lampu",
-    "price": "Tanya harga",
-    "img": "assets/img/tenda-dekor-ungu-putih.webp",
-    "w": 1200, "h": 1600,
-    "alt": "Misty fan dan lampu di dalam tenda dekor ungu-putih",
-    "desc": "Kipas embun dan pencahayaan agar tamu tetap sejuk dan area acara terang."
+    "alt": "Landscape taman tanaman hias di depan panggung berkarpet merah",
+    "desc": "Taman tanaman hias di depan panggung dan area tamu, indoor maupun outdoor."
   }
 ]

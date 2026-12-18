@@ -1,13 +1,13 @@
 <!-- meta
-title: Kontak & Cek Tanggal | Haji Jusuf Alat Pesta, Tambun Selatan Bekasi
-description: Cek ketersediaan tanggal sewa tenda secara gratis via WhatsApp. Haji Jusuf Alat Pesta, Jl. Al Huda Rawasapi No.35, Jatimulya, Tambun Selatan, Bekasi.
+title: Kontak & Cek Tanggal | H. Jusuf Alat Pesta, Tambun Selatan Bekasi
+description: Cek tanggal dan minta penawaran sewa tenda via WhatsApp atau email, termasuk surat penawaran resmi untuk perusahaan dan instansi. H. Jusuf Alat Pesta, Tambun Selatan, Bekasi.
 nav: kontak
 preload: assets/img/tenda-dekor-merah-putih-malam.webp
 -->
 <main id="main">
 
   <section class="page-hero">
-    <img src="assets/img/tenda-dekor-merah-putih-malam.webp" alt="" width="1600" height="1200" fetchpriority="high">
+    <img src="assets/img/tenda-dekor-merah-putih-malam.webp" sizes="100vw" alt="" fetchpriority="high">
     <div class="page-hero__inner container">
       <h1 class="page-hero__title">Cek Tanggal &amp; Kontak</h1>
     </div>
@@ -17,9 +17,9 @@ preload: assets/img/tenda-dekor-merah-putih-malam.webp
   <section class="section booking" id="cek-tanggal">
     <div class="container booking__grid">
       <div class="booking__intro">
-        <h2 class="feature__title">Cek Ketersediaan Tanggal</h2>
-        <p>Slot pemasangan kami <strong>dibatasi per hari</strong> agar setiap acara tertangani maksimal. Jadwal akhir pekan dan musim pernikahan biasanya cepat penuh, jadi amankan tanggal Anda lebih awal.</p>
-        <p>Isi formulir singkat ini. Pesan akan tersusun otomatis dan terkirim ke WhatsApp admin kami.</p>
+        <h2 class="feature__title">Cek Tanggal &amp; Minta Penawaran</h2>
+        <p>Isi detail acara di formulir ini. Pesan tersusun otomatis dan bisa Anda kirim lewat WhatsApp atau email.</p>
+        <p>Untuk perusahaan, instansi, atau sekolah, centang <strong>surat penawaran resmi</strong>. Kami siapkan penawaran dan invoice atas nama lembaga Anda.</p>
         <div class="booking__wishlist" data-form-wishlist hidden>
           <p class="booking__wishlist-title">Wishlist Anda:</p>
           <ul data-form-wishlist-list></ul>
@@ -34,9 +34,28 @@ preload: assets/img/tenda-dekor-merah-putih-malam.webp
             <p class="field__error" id="e-nama" aria-live="polite"></p>
           </div>
           <div class="field">
+            <label for="f-perusahaan">Perusahaan / Instansi</label>
+            <input id="f-perusahaan" name="perusahaan" type="text" autocomplete="organization" placeholder="Opsional">
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
             <label for="f-tanggal">Tanggal Acara <span aria-hidden="true">*</span></label>
             <input id="f-tanggal" name="tanggal" type="date" required>
             <p class="field__error" id="e-tanggal" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-jenis">Jenis Acara</label>
+            <select id="f-jenis" name="jenis">
+              <option value="">Pilih jenis acara</option>
+              <option>Acara Kantor / Perusahaan</option>
+              <option>Acara Instansi / Pemerintahan</option>
+              <option>Acara Sekolah / Wisuda</option>
+              <option>Bazar / Pameran</option>
+              <option>Pernikahan</option>
+              <option>Khitanan / Syukuran / Pengajian</option>
+              <option>Lainnya</option>
+            </select>
           </div>
         </div>
         <div class="field">
@@ -46,42 +65,47 @@ preload: assets/img/tenda-dekor-merah-putih-malam.webp
         </div>
         <div class="form__row">
           <div class="field">
-            <label for="f-jenis">Jenis Acara</label>
-            <select id="f-jenis" name="jenis">
-              <option value="">Pilih jenis acara</option>
-              <option>Pernikahan</option>
-              <option>Khitanan / Syukuran / Pengajian</option>
-              <option>Acara Kantor / Korporat</option>
-              <option>Acara Instansi / Pemerintahan</option>
-              <option>Acara Sekolah</option>
-              <option>Bazar / Pameran</option>
-              <option>Lainnya</option>
-            </select>
+            <label for="f-tamu">Perkiraan Jumlah Tamu</label>
+            <input id="f-tamu" name="tamu" type="number" min="1" inputmode="numeric" placeholder="Contoh: 300">
           </div>
           <div class="field">
-            <label for="f-tamu">Perkiraan Jumlah Tamu</label>
-            <input id="f-tamu" name="tamu" type="number" min="1" inputmode="numeric" placeholder="Contoh: 200">
+            <label for="f-tempat">Indoor / Outdoor</label>
+            <select id="f-tempat" name="tempat">
+              <option value="">Belum tahu</option>
+              <option>Outdoor (halaman / lapangan)</option>
+              <option>Indoor (aula / gedung)</option>
+              <option>Indoor &amp; Outdoor</option>
+            </select>
           </div>
         </div>
         <div class="field">
           <label for="f-warna">Warna Dekor</label>
           <select id="f-warna" name="warna">
             <option value="">Belum tahu / minta saran</option>
-            <option>Gold - Putih</option>
+            <option>Putih - Gold</option>
             <option>Merah - Putih</option>
             <option>Biru - Putih</option>
             <option>Ungu - Putih</option>
+            <option>Putih - Peach</option>
             <option>Hitam - Gold</option>
-            <option>Cream</option>
           </select>
         </div>
         <div class="field">
-          <label for="f-catatan">Catatan</label>
-          <textarea id="f-catatan" name="catatan" rows="3" placeholder="Contoh: butuh panggung 4x6 m dan 300 kursi"></textarea>
+          <label for="f-catatan">Kebutuhan / Catatan</label>
+          <textarea id="f-catatan" name="catatan" rows="3" placeholder="Contoh: tenda plafon 10x20 m, 300 kursi futura, panggung 4x6 m, genset"></textarea>
         </div>
-        <button type="submit" class="btn btn--dark btn--block">
-          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Kirim via WhatsApp
-        </button>
+        <label class="check">
+          <input type="checkbox" name="penawaran" value="ya">
+          <span>Butuh surat penawaran resmi (PDF) dan invoice</span>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--dark btn--block">
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Kirim via WhatsApp
+          </button>
+          <button type="button" class="btn btn--outline btn--block" data-booking-email>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Kirim via Email
+          </button>
+        </div>
         <p class="form__note">Gratis &amp; tanpa komitmen. Kami balas secepatnya.</p>
       </form>
     </div>
@@ -99,14 +123,16 @@ preload: assets/img/tenda-dekor-merah-putih-malam.webp
         </address>
         <ul class="contact__list">
           <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+6281574900798">+62 815-7490-0798</a></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><a href="#" data-wa-link="Halo admin Haji Jusuf Alat Pesta, saya mau sewa alat pesta.">Chat WhatsApp</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><a href="#" data-wa-link="Halo admin H. Jusuf Alat Pesta, saya mau tanya sewa tenda dan perlengkapan acara.">Chat WhatsApp</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:hjusuf.tenda@gmail.com">hjusuf.tenda@gmail.com</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><a href="https://instagram.com/hjusufalatpesta" target="_blank" rel="noopener">@hjusufalatpesta</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Layanan 24 jam, setiap hari</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Melayani Jabodetabek &amp; Karawang</li>
         </ul>
         <a href="https://maps.app.goo.gl/2qwpD4z6UzSBrxHu6" target="_blank" rel="noopener" class="btn btn--outline">Petunjuk Arah</a>
       </div>
       <div class="contact__map">
-        <iframe title="Peta lokasi Haji Jusuf Alat Pesta" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sH.Jusuf+alat+pesta+bekasi,+Jl.+Al+Huda+Rawasapi+No.35+Jatimulya+Tambun+Selatan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <iframe title="Peta lokasi H. Jusuf Alat Pesta" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sH.Jusuf+alat+pesta+bekasi,+Jl.+Al+Huda+Rawasapi+No.35+Jatimulya+Tambun+Selatan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
   </section>

@@ -1,5 +1,5 @@
 /* =========================================================
-   Haji Jusuf Alat Pesta — Stylesheet
+   H. Jusuf Alat Pesta — Stylesheet
    Arah desain: editorial, tenang, premium (gaya kateryanevents.com)
    Warna brand diturunkan dari logo: biru, garis merah, putih.
    ========================================================= */
@@ -23,7 +23,6 @@
   --c-white: #ffffff;
 
   --f-display: "Cinzel", "Times New Roman", serif;
-  --f-script: "Yellowtail", cursive;
   --f-body: "Montserrat", system-ui, sans-serif;
 
   --container: 1180px;
@@ -130,12 +129,12 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .nav__contact { display: none; } /* hanya di menu HP/tablet */
 .nav__list { display: flex; gap: 30px; }
 .nav__link {
-  position: relative; display: inline-block; padding: 8px 0;
+  position: relative; display: inline-block; padding: 12px 0;
   font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink);
   transition: color var(--t-fast);
 }
 .nav__link::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px;
   background: var(--c-red); transform: scaleX(0); transform-origin: left;
   transition: transform var(--t-fast) var(--ease);
 }
@@ -163,10 +162,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .hero__slide.is-active { opacity: 1; }
 .hero__panel { display: flex; align-items: center; color: var(--c-white); padding: 56px clamp(28px, 5vw, 72px); }
-.hero__content { max-width: 480px; }
-.hero__title .script {
-  display: block; font-family: var(--f-script); font-weight: 400;
-  font-size: clamp(44px, 5vw, 68px); line-height: 1.12;
+.hero__content { max-width: 500px; }
+.hero__eyebrow { margin-bottom: 18px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #9fc2f0; }
+.hero__title {
+  font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(32px, 3.5vw, 48px); line-height: 1.16; letter-spacing: .025em;
 }
 .hero__title::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 22px; background: var(--c-red); }
 .hero__lead { margin-top: 22px; font-size: 15.5px; line-height: 1.75; color: rgba(255,255,255,.88); }
@@ -295,10 +295,8 @@ a.card__label:hover { background: #e3e8ef; }
   font-family: var(--f-display); font-weight: 400; text-transform: uppercase; color: var(--c-navy);
   font-size: clamp(24px, 2.7vw, 32px); letter-spacing: .04em; line-height: 1.25; margin-bottom: 22px;
 }
-.feature__kicker {
-  font-family: var(--f-display); text-transform: uppercase; letter-spacing: .08em; color: var(--c-blue);
-  font-size: 16px; margin: -8px 0 16px;
-}
+.feature__eyebrow { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--c-blue); }
+.feature__text .feature__eyebrow { font-size: 12px; color: var(--c-blue); }
 .feature__text p { font-size: 15px; color: var(--c-text); }
 .feature__text p + p { margin-top: 14px; }
 .feature__text .btn { margin-top: 30px; }
@@ -340,6 +338,62 @@ a.card__label:hover { background: #e3e8ef; }
   padding: 0 clamp(16px, 2.4vw, 30px);
 }
 .trust__list li + li { border-left: 1px solid #c8d0da; }
+/* kalimat klien yang disetujui pemilik (tanpa logo/daftar nama) */
+.trust__text {
+  max-width: 760px; margin: 22px auto 0; text-align: center;
+  font-family: var(--f-display); font-size: clamp(17px, 1.9vw, 22px); line-height: 1.6; color: var(--c-navy);
+}
+.trust__link { margin-top: 18px; text-align: center; font-size: 14px; }
+.trust__link a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Fakta singkat (tentang) ---------- */
+.facts { border-bottom: 1px solid var(--c-line); }
+.facts__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.facts__item { padding: 34px 16px; text-align: center; }
+.facts__item + .facts__item { border-left: 1px solid var(--c-line); }
+.facts__item strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; color: var(--c-navy); }
+.facts__item span { display: block; margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c-muted); }
+
+/* ---------- Kapasitas & kesiapan operasional (tentang) ---------- */
+.capacity__intro { max-width: 720px; }
+.capacity__heading {
+  display: flex; align-items: center; gap: 16px; margin-top: 56px;
+  font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--c-navy);
+}
+.capacity__heading::after { content: ""; flex: 1; height: 1px; background: #cfd6df; }
+.capacity__stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 22px; background: var(--c-white); border: 1px solid var(--c-line); }
+.capacity__stats--2 { grid-template-columns: repeat(2, 1fr); }
+.capacity__stat { padding: 28px 24px; }
+.capacity__stat + .capacity__stat { border-left: 1px solid var(--c-line); }
+.capacity__stat strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; color: var(--c-navy); }
+.capacity__label { display: block; margin-top: 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-blue); }
+.capacity__desc { display: block; margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--c-text); }
+.capacity__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 64px); align-items: start; margin-top: 40px; }
+.capacity__media { position: sticky; top: calc(var(--header-h) + 24px); }
+.capacity__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.spec { margin: 0; border-top: 2px solid var(--c-navy); }
+.spec__row { display: grid; grid-template-columns: minmax(150px, 38%) 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid #cfd6df; }
+.spec dt { font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.6; color: var(--c-navy); }
+.spec dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--c-text); }
+.capacity__note { max-width: 760px; margin: 52px auto 0; text-align: center; }
+.capacity__note p { font-size: 15px; color: var(--c-text); }
+.capacity__note p + p { margin-top: 14px; font-family: var(--f-display); font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; color: var(--c-navy); }
+
+/* ---------- Layanan pendukung (katalog, ikon tanpa foto) ---------- */
+.support { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 44px; border: 1px solid var(--c-line); }
+.support__item { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 12px; text-align: center; }
+.support__item + .support__item { border-left: 1px solid var(--c-line); }
+.support__item .icon { width: 32px; height: 32px; color: var(--c-blue); }
+.support__item span { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; color: var(--c-navy); }
+
+/* ---------- Katalog "juga tersedia" ---------- */
+.catalog-grid--compact { gap: 44px 28px; }
+.card--compact .card__media { aspect-ratio: 4 / 3; }
+
+/* ---------- 404 ---------- */
+.notfound { text-align: center; }
+.notfound p { font-size: 16px; color: var(--c-text); }
+.notfound__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 
 /* ---------- Portofolio ---------- */
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
@@ -399,24 +453,6 @@ a.card__label:hover { background: #e3e8ef; }
 .steps__item h3 { margin-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-navy); }
 .steps__item p { margin-top: 8px; font-size: 14.5px; color: var(--c-muted); }
 
-/* ---------- Ulasan ---------- */
-.reviews {
-  position: relative; padding: var(--section-y) 0;
-  background: url("../assets/img/tenda-dekor-gold-putih.webp") center / cover no-repeat;
-}
-.reviews::before { content: ""; position: absolute; inset: 0; background: rgba(244,246,249,.92); }
-.reviews > .container { position: relative; }
-.carousel--reviews .carousel__track { grid-auto-columns: calc((100% - 2 * 20px) / 3); gap: 20px; }
-.review {
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  background: var(--c-white); padding: 32px 28px 28px; border: 1px solid var(--c-line); border-top: 2px solid var(--c-blue);
-}
-.review__stars { display: flex; gap: 3px; color: var(--c-blue); }
-.review__stars .icon { width: 15px; height: 15px; }
-.review__text { flex: 1; margin-top: 18px; font-size: 14.5px; line-height: 1.75; color: var(--c-text); }
-.review__name { margin-top: 22px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-navy); }
-.review__name span { display: block; margin-top: 2px; font-weight: 500; letter-spacing: .06em; text-transform: none; color: var(--c-muted); }
-
 /* ---------- Booking form ---------- */
 .booking__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
 .booking__intro p { font-size: 15px; color: var(--c-text); }
@@ -448,14 +484,17 @@ a.card__label:hover { background: #e3e8ef; }
 .field__error { margin-top: 5px; font-size: 13px; color: #b42318; }
 .field__error:empty { display: none; }
 .form__note { margin-top: 12px; text-align: center; font-size: 13px; color: var(--c-muted); }
+.form__actions { display: grid; gap: 10px; }
+.check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; margin: 2px 0 20px; font-size: 14.5px; line-height: 1.5; color: var(--c-text); cursor: pointer; }
+.check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--c-navy); cursor: pointer; }
 
 /* ---------- Kontak + peta ---------- */
 .contact__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
 .contact__address { font-size: 16px; line-height: 1.8; color: var(--c-text); padding-left: 16px; border-left: 2px solid var(--c-red); }
 .contact__list { margin: 24px 0 30px; }
-.contact__list li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; padding: 6px 0; }
+.contact__list li { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14.5px; }
 .contact__list .icon { width: 18px; height: 18px; color: var(--c-blue); }
-.contact__list a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.contact__list a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .contact__map { position: relative; aspect-ratio: 4 / 3; background: #e3e8ef; }
 .contact__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
@@ -490,7 +529,7 @@ a.card__label:hover { background: #e3e8ef; }
 .footer__brand p { margin-top: 22px; max-width: 300px; font-size: 14px; }
 .footer__social { margin-top: 18px; gap: 10px; }
 .footer__social a {
-  display: inline-grid; place-items: center; width: 42px; height: 42px;
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
   border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: var(--c-white);
   transition: background-color var(--t-fast), color var(--t-fast);
 }
@@ -500,8 +539,10 @@ a.card__label:hover { background: #e3e8ef; }
   font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .08em;
   font-size: 17px; color: var(--c-white); padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.22);
 }
-.footer__links li { font-size: 14px; padding: 4px 0; }
-.footer__links a { transition: color var(--t-fast); }
+.footer__links li { font-size: 14px; }
+/* area sentuh minimal 44 px (audit), teks yang bukan link diberi jarak setara */
+.footer__links a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; transition: color var(--t-fast); }
+.footer__plain, .footer__address { padding: 10px 0; }
 .footer__links a:hover { color: var(--c-white); text-decoration: underline; text-underline-offset: 3px; }
 .footer__address { line-height: 1.65; }
 .footer__copy { margin-top: 56px; text-align: center; font-size: 12.5px; color: rgba(255,255,255,.6); }
@@ -565,8 +606,10 @@ a.card__label:hover { background: #e3e8ef; }
 @media (max-width: 1024px) {
   .nav__list { gap: 22px; }
   .carousel__track { grid-auto-columns: calc((100% - 24px) / 2); }
-  .carousel--reviews .carousel__track { grid-auto-columns: calc((100% - 20px) / 2); }
   .usp__grid { grid-template-columns: repeat(2, 1fr); }
+  .capacity__stats { grid-template-columns: repeat(2, 1fr); }
+  .capacity__stats .capacity__stat:nth-child(3) { border-left: 0; }
+  .capacity__stats .capacity__stat:nth-child(n+3) { border-top: 1px solid var(--c-line); }
   .usp__item:nth-child(3) { border-left: 0; padding-left: 0; }
   .usp__item:nth-child(n+3) { border-top: 1px solid var(--c-line); }
   .catalog-grid { grid-template-columns: repeat(2, 1fr); }
@@ -602,7 +645,11 @@ a.card__label:hover { background: #e3e8ef; }
   .hero__media { min-height: 0; aspect-ratio: 4 / 3.4; max-height: 52vh; width: 100%; }
   .hero__panel { padding: 44px var(--gutter) 52px; }
 
-  .feature__grid, .booking__grid, .contact__grid { grid-template-columns: 1fr; }
+  .feature__grid, .booking__grid, .contact__grid, .capacity__grid { grid-template-columns: 1fr; }
+  .capacity__media { position: static; }
+  .support { grid-template-columns: repeat(3, 1fr); }
+  .support__item:nth-child(4) { border-left: 0; }
+  .support__item:nth-child(n+4) { border-top: 1px solid var(--c-line); }
   .feature__grid--reverse .feature__media { order: 0; }
   .feature__media { margin-right: 22px; }
   .frame--left { margin: 22px 0 0 22px; }
@@ -628,7 +675,16 @@ a.card__label:hover { background: #e3e8ef; }
   .carousel { padding: 0; }
   .carousel__btn { display: none; }
   .carousel__track { grid-auto-columns: 78%; gap: 16px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scroll-padding: 0 var(--gutter); }
-  .carousel--reviews .carousel__track { grid-auto-columns: 86%; }
+  .facts__item { padding: 24px 6px; }
+  .facts__item span { font-size: 10.5px; letter-spacing: .1em; }
+  .capacity__heading { margin-top: 44px; }
+  .capacity__stat { padding: 20px 14px; }
+  .capacity__desc { font-size: 13px; }
+  .spec__row { grid-template-columns: 1fr; gap: 2px; }
+  .support__item { padding: 22px 6px; gap: 10px; }
+  .support__item .icon { width: 28px; height: 28px; }
+  .support__item span { font-size: 11px; letter-spacing: .06em; }
+  .hero__title { font-size: clamp(28px, 8vw, 34px); }
   .catalog-grid { grid-template-columns: 1fr; gap: 44px; }
   .form__row { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 28px; }

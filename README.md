@@ -1,34 +1,48 @@
 # Website H. Jusuf Alat Pesta
 
-Website statis (HTML/CSS/JS, tanpa framework) untuk jasa sewa tenda & alat pesta di Jabodetabek & Karawang.
+Website statis (HTML/CSS/JS, tanpa framework) untuk jasa sewa tenda dan perlengkapan acara sejak 1992, fokus acara perusahaan, instansi, dan sekolah di Jabodetabek & Karawang.
 
 ## Halaman
 | File | Isi |
 |---|---|
-| `index.html` | Beranda: hero, ringkasan katalog, layanan, portofolio terbaru, ulasan |
-| `tentang.html` | Profil bisnis, alasan memilih, cara sewa, area layanan |
-| `katalog.html` | Semua perlengkapan + wishlist, pilihan warna, paket |
-| `portofolio.html` | Galeri foto (filter + lightbox) dan video galeri |
-| `faq.html` | Pertanyaan umum |
-| `kontak.html` | Form cek tanggal (terkirim ke WhatsApp), alamat, peta |
+| `index.html` | Beranda: hero "2.000+ Event Besar Ditangani Sejak 1992", layanan korporat, katalog, klien, portofolio, pernikahan |
+| `tentang.html` | Profil, fakta (1992 / 30+ / 2.000+), kapasitas & kesiapan operasional, alasan memilih, cara sewa, area layanan |
+| `katalog.html` | Perlengkapan utama + wishlist, "juga tersedia", layanan pendukung (ikon), pilihan warna, paket |
+| `portofolio.html` | Galeri foto (filter, lightbox, tampilkan lebih banyak) dan video galeri |
+| `faq.html` | Pertanyaan umum (+ schema FAQPage) |
+| `kontak.html` | Form cek tanggal (kirim via WhatsApp atau email), alamat, peta |
+| `404.html` | Halaman tidak ditemukan (noindex) |
 
 ## Cara mengedit
-Jangan edit file `.html` di root. File itu hasil build dan akan tertimpa. Edit sumbernya di `src/`, lalu jalankan build:
-
-```bash
-python tools/build.py
-```
+Jangan edit file `.html` di root. File itu hasil build dan akan tertimpa. Edit sumbernya di `src/`, lalu jalankan build.
 
 | Ingin mengubah | Edit file |
 |---|---|
-| Harga / deskripsi produk | `src/data/katalog.json` |
-| Foto portofolio | `src/data/portofolio.json` (+ file di `assets/img/`) |
+| Produk katalog (`utama` = berfoto besar, `tersedia` = kartu kecil) | `src/data/katalog.json` |
+| Foto portofolio (urutan = urutan tampil) | `src/data/portofolio.json` (+ file di `assets/img/`) |
+| Foto cuplikan portofolio di beranda | `TEASER_IMAGES` di `tools/build.py` |
 | Video galeri | `src/data/video.json` (+ file di `assets/video/`) |
+| Pertanyaan umum (`"draft": true` = belum dikonfirmasi pemilik) | `src/data/faq.json` |
+| Kalimat klien | `src/partials/trust.html` (hanya kalimat yang disetujui pemilik) |
 | Menu, logo, footer, alamat | `src/partials/header.html`, `src/partials/footer.html` |
+| Meta, Open Graph, schema bisnis | `src/partials/head.html` |
 | Isi tiap halaman | `src/pages/*.html` |
-| Nomor WhatsApp, link Instagram/TikTok/Facebook | bagian `CONFIG` di `js/main.js` |
+| Nomor WhatsApp, email, Instagram/TikTok/Facebook | bagian `CONFIG` di `js/main.js` |
 | Warna & tampilan | `css/style.css` (bagian *Design tokens*) |
 
+Gambar: simpan sebagai WebP (maks. 1600 px). Bila lebar > 1000 px, sediakan juga versi `nama-800.webp`; build otomatis menambah `srcset`, `width`, dan `height`.
+
+## Build
+```bash
+# Preview GitHub Pages (noindex, agar Google tidak mengindeks salinan)
+python tools/build.py --preview
+
+# Rilis di domain asli hjusufalatpesta.com (boleh diindeks Google)
+python tools/build.py
+```
+Build juga menulis `sitemap.xml` dan `robots.txt`, serta mengingatkan bila ada jawaban FAQ yang masih draft.
+
 ## Yang di-upload ke hosting
-Upload hanya: `*.html`, `css/`, `js/`, `assets/`.
+Upload hanya: `*.html`, `sitemap.xml`, `robots.txt`, `favicon.ico`, `css/`, `js/`, `assets/`.
 Folder `src/`, `tools/`, `gambar/`, `logs/` tidak perlu di-upload.
+Pastikan hosting memakai `404.html` sebagai halaman tidak ditemukan.

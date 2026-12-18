@@ -1,5 +1,5 @@
 /* =========================================================
-   Haji Jusuf Alat Pesta — interaksi halaman
+   H. Jusuf Alat Pesta — interaksi halaman
    Tanpa library; semua modul berdiri sendiri & aman bila elemen tidak ada.
    ========================================================= */
 (function () {
@@ -7,14 +7,18 @@
 
   /* ---------- KONFIGURASI (ubah di sini) ---------- */
   const CONFIG = {
+    brand: "H. Jusuf Alat Pesta",
     // Nomor WhatsApp format internasional tanpa "+"
     whatsapp: "6281574900798",
+    email: "hjusuf.tenda@gmail.com",
     // Isi URL akun bila sudah ada. Yang kosong tidak ditampilkan (tidak ada link mati).
     social: {
-      instagram: "",
+      instagram: "https://instagram.com/hjusufalatpesta",
       facebook: "",
       tiktok: "",
     },
+    galleryPage: 18, // foto per "halaman" galeri (kelipatan 3 kolom)
+    videoPage: 8,    // video per "halaman" (kelipatan 4 kolom)
     storageKey: "hj-wishlist",
     colorKey: "hj-warna",
   };
@@ -230,7 +234,7 @@
       send.addEventListener("click", (e) => {
         e.preventDefault();
         const lines = wishlist.items.map((i) => `- ${i.name}`).join("\n");
-        window.open(waUrl(`Halo admin Haji Jusuf Alat Pesta, saya tertarik menyewa:\n${lines}\n\nMohon info harga dan ketersediaannya.`), "_blank", "noopener");
+        window.open(waUrl(`Halo admin ${CONFIG.brand}, saya tertarik menyewa:\n${lines}\n\nMohon info harga dan ketersediaannya.`), "_blank", "noopener");
       });
     }
     render();
@@ -288,9 +292,37 @@
     });
   }
 
+  /**
+   * Tombol "Tampilkan lebih banyak": hanya `pageSize` item pertama yang tampil,
+   * setiap klik menambah satu halaman. Tanpa JS semua item tetap tampil.
+   * @returns {function} reset(list) untuk mengganti daftar item (mis. setelah filter)
+   */
+  function paginate(button, wrap, pageSize, onChange) {
+    let list = [];
+    let limit = pageSize;
+    const apply = () => {
+      list.forEach((item, i) => { item.hidden = i >= limit; });
+      if (wrap) wrap.hidden = list.length <= limit;
+      if (onChange) onChange();
+    };
+    if (button) {
+      button.addEventListener("click", () => {
+        const firstNew = list[limit];
+        limit += pageSize;
+        apply();
+        // fokus ke item pertama yang baru muncul agar pengguna keyboard tidak tersesat
+        const focusable = firstNew && firstNew.querySelector("button, a");
+        if (focusable) focusable.focus({ preventScroll: true });
+      });
+    }
+    return (items) => { list = items; limit = pageSize; apply(); };
+  }
+
   /* ---------- Video galeri: muat & putar hanya saat diklik ---------- */
   function initVideos() {
     const cards = $$("[data-video]");
+    const reset = paginate($("[data-video-more]"), $("[data-video-more-wrap]"), CONFIG.videoPage);
+    if (cards.length) reset(cards);
     cards.forEach((card) => {
       const video = $("video", card);
       const play = $("[data-video-play]", card);
@@ -315,12 +347,13 @@
     });
   }
 
-  /* ---------- Filter portofolio + lightbox ---------- */
+  /* ---------- Filter portofolio + "tampilkan lebih banyak" + lightbox ---------- */
   function initGallery() {
     const items = $$("[data-gallery] .gallery__item");
     const filters = $$("[data-filter]");
+    const showPage = paginate($("[data-gallery-more]"), $("[data-more-wrap]"), CONFIG.galleryPage);
 
-    /** Terapkan filter kategori; kategori tak dikenal diabaikan. */
+    /** Terapkan filter kategori; kategori tak dikenal diabaikan. Halaman kembali ke awal. */
     const applyFilter = (cat) => {
       if (!filters.some((b) => b.dataset.filter === cat)) return;
       filters.forEach((b) => {
@@ -328,15 +361,23 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-pressed", String(active));
       });
-      items.forEach((item) => { item.hidden = cat !== "semua" && item.dataset.cat !== cat; });
+      const matched = [];
+      items.forEach((item) => {
+        const match = cat === "semua" || item.dataset.cat === cat;
+        item.hidden = !match;
+        if (match) matched.push(item);
+      });
+      showPage(matched);
     };
     filters.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
 
     // link seperti portofolio.html#korporat langsung membuka kategori tersebut
-    const fromHash = () => applyFilter(decodeURIComponent(location.hash.slice(1)));
+    // (hash lain seperti #video atau #main diabaikan agar filter tidak ter-reset)
+    const hashCat = () => decodeURIComponent(location.hash.slice(1));
     if (filters.length) {
-      fromHash();
-      window.addEventListener("hashchange", fromHash);
+      const initial = hashCat();
+      applyFilter(filters.some((b) => b.dataset.filter === initial) ? initial : "semua");
+      window.addEventListener("hashchange", () => applyFilter(hashCat()));
     }
 
     const box = $("[data-lightbox-box]");
@@ -381,7 +422,33 @@
     });
   }
 
-  /* ---------- Form cek tanggal → WhatsApp ---------- */
+  /** Menyusun isi pesan cek tanggal dari data formulir (dipakai WhatsApp & email). */
+  function buildBookingMessage(data) {
+    const text = (key) => String(data.get(key) || "").trim();
+    const tanggal = new Date(`${text("tanggal")}T00:00:00`).toLocaleDateString("id-ID", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric",
+    });
+    const lines = [
+      `Halo admin ${CONFIG.brand}, saya mau cek tanggal dan minta penawaran:`,
+      "",
+      `Nama: ${text("nama")}`,
+    ];
+    if (text("perusahaan")) lines.push(`Perusahaan / instansi: ${text("perusahaan")}`);
+    lines.push(`Tanggal acara: ${tanggal}`, `Lokasi: ${text("lokasi")}`);
+    if (text("jenis")) lines.push(`Jenis acara: ${text("jenis")}`);
+    if (text("tempat")) lines.push(`Indoor / outdoor: ${text("tempat")}`);
+    if (text("tamu")) lines.push(`Perkiraan tamu: ${text("tamu")} orang`);
+    lines.push(`Warna dekor: ${text("warna") || "Minta saran"}`);
+    if (data.get("penawaran")) lines.push("Mohon dibuatkan surat penawaran resmi (PDF) dan invoice.");
+    if (wishlist.items.length) {
+      lines.push("", "Perlengkapan yang diminati:");
+      wishlist.items.forEach((i) => lines.push(`- ${i.name}`));
+    }
+    if (text("catatan")) lines.push("", `Kebutuhan / catatan: ${text("catatan")}`);
+    return { body: lines.join("\n"), tanggal };
+  }
+
+  /* ---------- Form cek tanggal → WhatsApp / email ---------- */
   function initBookingForm() {
     const form = $("[data-booking-form]");
     if (!form) return;
@@ -420,36 +487,32 @@
       form.elements[name].addEventListener("blur", () => validate(name));
     });
 
+    /** Validasi semua field wajib; fokus ke yang pertama salah. */
+    const validateAll = () => {
+      const invalid = Object.keys(rules).filter((name) => !validate(name));
+      if (invalid.length) form.elements[invalid[0]].focus();
+      return invalid.length === 0;
+    };
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const invalid = Object.keys(rules).filter((name) => !validate(name));
-      if (invalid.length) {
-        form.elements[invalid[0]].focus();
-        return;
-      }
-
-      const data = new FormData(form);
-      const tanggal = new Date(`${data.get("tanggal")}T00:00:00`).toLocaleDateString("id-ID", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric",
-      });
-      const lines = [
-        "Halo admin Haji Jusuf Alat Pesta, saya mau cek tanggal dan minta penawaran:",
-        "",
-        `Nama: ${data.get("nama").trim()}`,
-        `Tanggal acara: ${tanggal}`,
-        `Lokasi: ${data.get("lokasi").trim()}`,
-      ];
-      if (data.get("jenis")) lines.push(`Jenis acara: ${data.get("jenis")}`);
-      if (data.get("tamu")) lines.push(`Perkiraan tamu: ${data.get("tamu")} orang`);
-      lines.push(`Warna dekor: ${data.get("warna") || "Minta saran"}`);
-      if (wishlist.items.length) {
-        lines.push("", "Perlengkapan yang diminati:");
-        wishlist.items.forEach((i) => lines.push(`- ${i.name}`));
-      }
-      if (data.get("catatan").trim()) lines.push("", `Catatan: ${data.get("catatan").trim()}`);
-
-      window.open(waUrl(lines.join("\n")), "_blank", "noopener");
+      if (!validateAll()) return;
+      const { body } = buildBookingMessage(new FormData(form));
+      window.open(waUrl(body), "_blank", "noopener");
     });
+
+    const emailBtn = $("[data-booking-email]", form);
+    if (emailBtn) {
+      emailBtn.addEventListener("click", () => {
+        if (!validateAll()) return;
+        const data = new FormData(form);
+        const { body, tanggal } = buildBookingMessage(data);
+        const who = String(data.get("perusahaan") || data.get("nama") || "").trim();
+        const subject = `Permintaan penawaran sewa tenda: ${tanggal}${who ? ` (${who})` : ""}`;
+        window.location.href =
+          `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
   }
 
   /* ---------- Tahun di footer ---------- */

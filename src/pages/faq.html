@@ -1,13 +1,13 @@
 <!-- meta
-title: Pertanyaan Umum Sewa Tenda | Haji Jusuf Alat Pesta
-description: Jawaban seputar sewa tenda di Haji Jusuf Alat Pesta: area layanan, pemasangan dan pembongkaran, pilihan warna dekor, waktu booking, dan konsultasi gratis.
+title: Pertanyaan Umum Sewa Tenda | H. Jusuf Alat Pesta
+description: Jawaban seputar sewa tenda di H. Jusuf Alat Pesta: surat penawaran resmi dan invoice, pembayaran, pemasangan, survei lokasi, area layanan, dan pilihan warna.
 nav: faq
 preload: assets/img/tenda-dekor-biru-putih.webp
 -->
 <main id="main">
 
   <section class="page-hero">
-    <img src="assets/img/tenda-dekor-biru-putih.webp" alt="" width="1600" height="1200" fetchpriority="high">
+    <img src="assets/img/tenda-dekor-biru-putih.webp" sizes="100vw" alt="" fetchpriority="high">
     <div class="page-hero__inner container">
       <h1 class="page-hero__title">Pertanyaan Umum</h1>
     </div>
@@ -16,34 +16,7 @@ preload: assets/img/tenda-dekor-biru-putih.webp
   <section class="section">
     <div class="container container--narrow">
       <div class="faq">
-        <details class="faq__item">
-          <summary>Wilayah mana saja yang dilayani?</summary>
-          <p>Kami melayani Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi) dan Karawang. Lokasi kami di Tambun Selatan, Bekasi. Untuk lokasi di luar area tersebut, silakan tanyakan ke admin.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Bagaimana cara memesan?</summary>
-          <p>Simpan perlengkapan yang Anda butuhkan ke wishlist di halaman <a href="katalog.html">Katalog</a>, lalu isi formulir di halaman <a href="kontak.html">Cek Tanggal</a>. Pesan akan terkirim ke WhatsApp admin, dan kami balas dengan ketersediaan serta penawaran.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Apakah harga sudah termasuk pemasangan dan pembongkaran?</summary>
-          <p>Tim kami yang mengantar, memasang, dan membongkar perlengkapan. Rincian biaya dijelaskan di penawaran sesuai lokasi dan kebutuhan acara Anda.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Bisakah memilih warna dekor sendiri?</summary>
-          <p>Bisa. Tersedia pilihan gold-putih, merah-putih, biru-putih, ungu-putih, hitam-gold, dan cream. Untuk tema khusus, pilih Paket Custom dan diskusikan dengan admin.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Apakah melayani acara kantor dan instansi?</summary>
-          <p>Ya. Kami biasa menangani peresmian, perayaan HUT RI, seminar, malam penghargaan, pameran, dan bazar untuk perusahaan, instansi, dan sekolah. Lihat contohnya di halaman <a href="portofolio.html">Portofolio</a>.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Kapan sebaiknya saya booking?</summary>
-          <p>Secepatnya setelah tanggal acara pasti. Slot pemasangan kami dibatasi per hari, dan akhir pekan biasanya cepat penuh.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Apakah bisa konsultasi dulu sebelum memesan?</summary>
-          <p>Tentu. Konsultasi dan cek tanggal gratis, tanpa komitmen. Hubungi kami via WhatsApp kapan saja.</p>
-        </details>
+{{faq:list}}
       </div>
     </div>
   </section>
@@ -52,10 +25,12 @@ preload: assets/img/tenda-dekor-biru-putih.webp
     <div class="container">
       <div class="cta-band__box">
         <h2 class="cta-band__title">Masih Ada Pertanyaan?</h2>
-        <a href="#" class="btn btn--outline" data-wa-link="Halo admin Haji Jusuf Alat Pesta, saya mau bertanya tentang sewa alat pesta.">
+        <a href="#" class="btn btn--outline" data-wa-link="Halo admin H. Jusuf Alat Pesta, saya mau bertanya tentang sewa tenda dan perlengkapan acara.">
           <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Tanya Admin
         </a>
       </div>
     </div>
   </section>
 </main>
+
+{{faq:schema}}
