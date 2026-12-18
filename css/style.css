@@ -369,8 +369,9 @@ a.card__label:hover { background: #e3e8ef; }
 .capacity__label { display: block; margin-top: 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-blue); }
 .capacity__desc { display: block; margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--c-text); }
 .capacity__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 64px); align-items: start; margin-top: 40px; }
-.capacity__media { position: sticky; top: calc(var(--header-h) + 24px); }
-.capacity__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* dua foto acara bertumpuk di samping daftar fasilitas */
+.capacity__media { display: grid; gap: 16px; }
+.capacity__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .spec { margin: 0; border-top: 2px solid var(--c-navy); }
 .spec__row { display: grid; grid-template-columns: minmax(150px, 38%) 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid #cfd6df; }
 .spec dt { font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.6; color: var(--c-navy); }
@@ -646,7 +647,7 @@ a.card__label:hover { background: #e3e8ef; }
   .hero__panel { padding: 44px var(--gutter) 52px; }
 
   .feature__grid, .booking__grid, .contact__grid, .capacity__grid { grid-template-columns: 1fr; }
-  .capacity__media { position: static; }
+  .capacity__media { grid-template-columns: 1fr 1fr; gap: 10px; }
   .support { grid-template-columns: repeat(3, 1fr); }
   .support__item:nth-child(4) { border-left: 0; }
   .support__item:nth-child(n+4) { border-top: 1px solid var(--c-line); }
