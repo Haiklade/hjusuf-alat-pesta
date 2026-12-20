@@ -356,11 +356,11 @@ a.card__label:hover { background: #e3e8ef; }
 
 /* ---------- Kapasitas & kesiapan operasional (tentang) ---------- */
 .capacity__intro { max-width: 720px; }
-.capacity__heading {
+.capacity__heading, .videos__heading {
   display: flex; align-items: center; gap: 16px; margin-top: 56px;
   font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--c-navy);
 }
-.capacity__heading::after { content: ""; flex: 1; height: 1px; background: #cfd6df; }
+.capacity__heading::after, .videos__heading::after { content: ""; flex: 1; height: 1px; background: #cfd6df; }
 .capacity__stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 22px; background: var(--c-white); border: 1px solid var(--c-line); }
 .capacity__stats--2 { grid-template-columns: repeat(2, 1fr); }
 .capacity__stat { padding: 28px 24px; }
@@ -445,6 +445,35 @@ a.card__label:hover { background: #e3e8ef; }
 }
 .video.is-playing .video__play { display: none; }
 .video__cap { margin-top: 12px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--c-navy); }
+
+/* Reel Instagram: poster yang membuka Instagram di tab baru */
+.videos__heading { margin-top: 48px; }
+.videos__heading + .videos { margin-top: 22px; }
+.video__link { position: relative; display: block; }
+.video__link img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--c-navy); }
+.video__link::after { content: ""; position: absolute; inset: 0; background: rgba(15,42,79,.18); transition: background-color var(--t-fast); }
+.video__link:hover::after { background: rgba(15,42,79,.32); }
+.video__link .video__icon { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.video__badge {
+  position: absolute; z-index: 1; top: 12px; left: 12px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  background: rgba(15,42,79,.78); color: var(--c-white);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+.video__badge .icon { width: 14px; height: 14px; }
+.ig-tile {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px;
+  aspect-ratio: 9 / 16; padding: 28px 24px; background: var(--c-navy); color: var(--c-white);
+}
+.ig-tile__icon { width: 36px; height: 36px; }
+.ig-tile__handle { font-size: 15px; font-weight: 600; letter-spacing: .04em; overflow-wrap: anywhere; }
+.ig-tile__text { font-size: 14px; line-height: 1.6; color: #c9d6e8; }
+.ig-tile__cta {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 18px;
+  border: 1.5px solid var(--c-white); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+.ig-tile:hover .ig-tile__cta { background: var(--c-white); color: var(--c-navy); }
 
 /* ---------- Langkah ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border-top: 2px solid var(--c-navy); }
@@ -615,6 +644,7 @@ a.card__label:hover { background: #e3e8ef; }
   .usp__item:nth-child(n+3) { border-top: 1px solid var(--c-line); }
   .catalog-grid { grid-template-columns: repeat(2, 1fr); }
   .videos { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin-left: auto; margin-right: auto; }
+  .videos__heading { max-width: 640px; margin-left: auto; margin-right: auto; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -697,6 +727,13 @@ a.card__label:hover { background: #e3e8ef; }
   .videos { gap: 12px; }
   .video__icon { width: 52px; height: 52px; }
   .video__cap { font-size: 11px; letter-spacing: .06em; }
+  .videos__heading { margin-top: 40px; font-size: 12px; letter-spacing: .14em; }
+  .video__badge { top: 8px; left: 8px; padding: 5px 8px; font-size: 9.5px; letter-spacing: .08em; }
+  .ig-tile { gap: 10px; padding: 18px 14px; }
+  .ig-tile__icon { width: 28px; height: 28px; }
+  .ig-tile__handle { font-size: 13px; letter-spacing: 0; }
+  .ig-tile__text { font-size: 12.5px; line-height: 1.5; }
+  .ig-tile__cta { padding: 0 12px; font-size: 11px; letter-spacing: .08em; }
   .steps__item, .steps__item + .steps__item { padding: 20px 14px 20px 0; }
   .steps__item:nth-child(even) { padding-left: 14px; }
   .steps__num { font-size: 32px; }

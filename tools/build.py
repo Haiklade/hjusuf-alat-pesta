@@ -23,6 +23,7 @@ Sintaks di dalam src/pages/*.html:
     {{gallery:all}}         seluruh foto portofolio (dengan lightbox)
     {{gallery:teaser}}      3 foto pilihan untuk beranda
     {{video:all}}           seluruh video galeri (diputar saat diklik)
+    {{instagram:reels}}     kartu reel Instagram + kotak profil (src/data/instagram.json)
     {{faq:list}}            daftar tanya-jawab dari src/data/faq.json
     {{faq:schema}}          data FAQPage untuk Google
 
@@ -63,7 +64,8 @@ SIZES = {
 
 META_RE = re.compile(r"\A\s*<!--\s*meta\s*(.*?)-->", re.S)
 INCLUDE_RE = re.compile(r"\{\{>\s*([\w-]+)\s*\}\}")
-TOKEN_RE = re.compile(r"\{\{(catalog|gallery|video|faq):(\w+)\}\}")
+TOKEN_RE = re.compile(r"\{\{(catalog|gallery|video|instagram|faq):(\w+)\}\}")
+INSTAGRAM_PREFIX = "https://www.instagram.com/"
 IMG_RE = re.compile(r"<img\b[^>]*>")
 TAG_RE = re.compile(r"<[^>]+>")
 
@@ -76,7 +78,7 @@ def read(path: Path) -> str:
         sys.exit(f"[build] File tidak ditemukan: {path.relative_to(ROOT)}")
 
 
-def load_json(name: str) -> list[dict]:
+def load_json(name: str) -> list[dict] | dict:
     """Muat data JSON dari src/data."""
     try:
         return json.loads(read(DATA / name))
@@ -254,6 +256,45 @@ def render_videos(items: list[dict], variant: str) -> str:
     return "\n".join(out)
 
 
+def render_instagram(data: dict, variant: str) -> str:
+    """Render reel Instagram: poster yang membuka reel di tab baru, ditutup kotak profil.
+
+    Tidak memakai embed Instagram agar halaman tetap ringan (tanpa skrip pihak ketiga).
+    """
+    if variant != "reels":
+        sys.exit(f"[build] Varian instagram tidak dikenal: {variant}")
+    links = [data["profile"]] + [it["url"] for it in data["reels"]]
+    bad = [url for url in links if not url.startswith(INSTAGRAM_PREFIX)]
+    if bad:
+        sys.exit(f"[build] Link Instagram tidak valid di instagram.json: {', '.join(bad)}")
+
+    out = []
+    for it in data["reels"]:
+        caption = escape(it["caption"])
+        w, h = webp_size(it["poster"])
+        out.append(
+            '<li class="video video--ig">'
+            f'<a class="video__link" href="{escape(it["url"])}" target="_blank" rel="noopener" '
+            f'aria-label="Tonton di Instagram: {caption} (tab baru)">'
+            f'<img src="{it["poster"]}" alt="" width="{w}" height="{h}" loading="lazy">'
+            '<span class="video__badge" aria-hidden="true">'
+            '<svg class="icon"><use href="#i-ig"/></svg>Instagram</span>'
+            '<span class="video__icon" aria-hidden="true"></span></a>'
+            f'<p class="video__cap">{caption}</p></li>'
+        )
+    handle = escape(data["handle"])
+    out.append(
+        '<li class="video video--profile">'
+        f'<a class="ig-tile" href="{escape(data["profile"])}" target="_blank" rel="noopener">'
+        '<svg class="icon ig-tile__icon" aria-hidden="true"><use href="#i-ig"/></svg>'
+        f'<span class="ig-tile__handle">{handle}</span>'
+        '<span class="ig-tile__text">Video dan foto acara terbaru kami ada di Instagram.</span>'
+        '<span class="ig-tile__cta">Lihat Profil<span class="visually-hidden"> Instagram (tab baru)</span></span>'
+        '</a></li>'
+    )
+    return "\n".join(out)
+
+
 def render_faq(items: list[dict], variant: str) -> str:
     """Render FAQ: 'list' (details/summary) atau 'schema' (JSON-LD FAQPage)."""
     if variant == "list":
@@ -319,6 +360,7 @@ def build(preview: bool = False) -> None:
         "catalog": lambda v: render_catalog(load_json("katalog.json"), v),
         "gallery": lambda v: render_gallery(load_json("portofolio.json"), v),
         "video": lambda v: render_videos(load_json("video.json"), v),
+        "instagram": lambda v: render_instagram(load_json("instagram.json"), v),
         "faq": lambda v: render_faq(faq, v),
     }
 
