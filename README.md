@@ -13,6 +13,8 @@ Website statis (HTML/CSS/JS, tanpa framework) untuk jasa sewa tenda dan perlengk
 | `kontak.html` | Form cek tanggal (kirim via WhatsApp atau email), alamat, peta |
 | `404.html` | Halaman tidak ditemukan (noindex) |
 
+> **Sumber angka:** "2.000+ event besar", "sejak 1992", dan "30+ tahun" berasal dari brief Eda tanggal 2026-12-18 (data pemilik usaha). Jangan mengubah atau menambah angka/statistik tanpa konfirmasi pemilik.
+
 ## Cara mengedit
 Jangan edit file `.html` di root. File itu hasil build dan akan tertimpa. Edit sumbernya di `src/`, lalu jalankan build.
 
