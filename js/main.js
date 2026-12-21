@@ -97,8 +97,10 @@
   /* ---------- Hero slideshow (crossfade) ---------- */
   function initHero() {
     const slides = $$("[data-hero-slides] .hero__slide");
-    if (slides.length < 2 || prefersReducedMotion) return;
-    // Slide berupa poster berteks: beri waktu baca lebih lama, dan sediakan tombol jeda (WCAG 2.2.2).
+    if (slides.length < 2) return;
+    // Poster tetap berganti walau "kurangi animasi" aktif (permintaan Eda): efek fade sudah
+    // dimatikan oleh CSS prefers-reduced-motion, jadi pergantiannya instan tanpa gerakan.
+    // Waktu baca lebih lama karena poster berteks, dan ada tombol jeda (WCAG 2.2.2).
     const pauseBtn = $("[data-hero-pause]");
     let index = 0;
     let paused = false;
