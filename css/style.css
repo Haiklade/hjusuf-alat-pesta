@@ -200,8 +200,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .nav-toggle .icon { width: 24px; height: 24px; }
 
 /* ---------- Hero (beranda) ---------- */
-/* poster mengisi separuh layar seperti hero lama (maks. 720px agar tidak raksasa di layar lebar) */
-.hero { display: grid; grid-template-columns: min(50vw, 720px) 1fr; background: var(--c-navy); }
+/* lebar poster: sedikit di bawah separuh layar, maks. 640px (permintaan Eda) */
+.hero { display: grid; grid-template-columns: min(45vw, 640px) 1fr; background: var(--c-navy); }
 /* slide berupa poster 4:5 berisi teks: kotak media mengikuti rasio poster supaya tidak terpotong */
 .hero__media { position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; }
 .hero__slide {
