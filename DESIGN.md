@@ -5,7 +5,7 @@
 > Acuan aturan: `RULES AND PERSONA/rules/02-STANDAR-WEB.md` §3.
 > Semua halaman dan revisi wajib memakai token di bawah. Ubah file ini hanya dengan persetujuan Eda.
 
-Stack: HTML/CSS/JS statis. Sumber HTML di `src/pages/` dan `src/partials/` (head, header, footer, reviews, trust), data di `src/data/*.json`. Tidak ada sumber CSS di `src/`; satu-satunya stylesheet adalah `css/style.css`. Arah desain (komentar style.css:1-5): editorial, tenang, premium; warna merek diturunkan dari logo. Total 12 token warna.
+Stack: HTML/CSS/JS statis. Sumber HTML di `src/pages/` dan `src/partials/` (head, header, footer, trust), data di `src/data/*.json`. Tidak ada sumber CSS di `src/`; satu-satunya stylesheet adalah `css/style.css`. Arah desain (komentar style.css:1-5): editorial, tenang, premium; warna merek diturunkan dari logo. Total 12 token warna.
 
 ## Warna
 | Nama token | Nilai | Peran | Sumber |
@@ -55,7 +55,7 @@ Belum ditentukan sebagai token. Nilai langsung: `0 0 0 1px var(--c-blue)` (fokus
 ## Komponen inti
 Tidak ada folder komponen; komponen berupa kelas di `css/style.css` dan potongan HTML di `src/partials/`:
 `.btn` (`--sm`, `--block`, `--outline`, `--dark`, `--light`, `--ghost-light`; baris 85-104), `.icon-btn` (106), `.header` + `.nav` (115-143), `.badge` (147), `.card` (`.card__title` 248), `.package` (280-285), `.feature` / `.frame` (296-319), `.field` + `.check` (499-518), `.faq` (532-545), `.cta-band` (553), `.footer` (559-578), `.wa-float` (583), `.drawer` (592-605), `.lightbox` (613-617), `.gallery` (410), `.video` (447), `.ig-tile` (469), `.skip-link` (71), `.visually-hidden` (67).
-Partials: `src/partials/head.html`, `header.html`, `footer.html`, `reviews.html`, `trust.html`.
+Partials: `src/partials/head.html`, `header.html`, `footer.html`, `trust.html`.
 
 ## Temuan yang belum sesuai 02 §3/§4
 1. Hex acak di luar token: `#eef1f5` (245), `#e3e8ef` (247, 410, 528), `#cfd6df` (325, 363, 376), `#c8d0da` (340, 532, 533), `#c5cdd8` (502), `#8592a3` (511), `#dfe6f0` (319), `#9fc2f0` (166, 285), `#c9d6e8` (470), `#b42318` (513, 514), `#1f9d55` (584), `#17834a` (587).
