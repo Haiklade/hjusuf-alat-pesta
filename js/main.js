@@ -99,18 +99,13 @@
     if (slides.length < 2) return;
     // Poster tetap berganti walau "kurangi animasi" aktif (permintaan Eda): efek fade sudah
     // dimatikan oleh CSS prefers-reduced-motion, jadi pergantiannya instan tanpa gerakan.
-    // Waktu baca lebih lama karena poster berteks, dan ada tombol jeda (WCAG 2.2.2).
-    const pauseBtn = $("[data-hero-pause]");
+    // Tanpa tombol jeda (permintaan Eda); sebagai gantinya slide berhenti saat kursor
+    // berada di atas poster, agar teks poster sempat dibaca.
+    const media = $("[data-hero-slides]");
     let index = 0;
     let paused = false;
-    if (pauseBtn) {
-      pauseBtn.hidden = false;
-      pauseBtn.addEventListener("click", () => {
-        paused = !paused;
-        pauseBtn.setAttribute("aria-pressed", String(paused));
-        pauseBtn.setAttribute("aria-label", paused ? "Lanjutkan pergantian foto" : "Jeda pergantian foto");
-      });
-    }
+    media.addEventListener("mouseenter", () => { paused = true; });
+    media.addEventListener("mouseleave", () => { paused = false; });
     setInterval(() => {
       if (document.hidden || paused) return;
       slides[index].classList.remove("is-active");

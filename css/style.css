@@ -204,18 +204,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .hero { display: grid; grid-template-columns: min(50vw, 720px) 1fr; background: var(--c-navy); }
 /* slide berupa poster 4:5 berisi teks: kotak media mengikuti rasio poster supaya tidak terpotong */
 .hero__media { position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; }
-.hero__pause {
-  position: absolute; z-index: 1; top: var(--s-3); right: var(--s-3);
-  display: grid; place-items: center; width: var(--tap); height: var(--tap);
-  background: var(--c-navy); color: var(--c-white); border: 1px solid var(--c-on-navy-line);
-  transition: background-color var(--t-press);
-}
-.hero__pause:hover { background: var(--c-navy-2); }
-.hero__pause-icon { width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; }
-.hero__pause[aria-pressed="true"] .hero__pause-icon {
-  width: 0; height: 0; margin-left: 3px; border-style: solid; border-width: 7px 0 7px 12px;
-  border-color: transparent transparent transparent currentColor;
-}
 .hero__slide {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; transition: opacity var(--t-hero) var(--ease);
