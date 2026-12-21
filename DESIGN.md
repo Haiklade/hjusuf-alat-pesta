@@ -131,7 +131,7 @@ Kartu dan foto tidak memakai shadow. Kedalaman cukup dari bingkai (`--c-frame`) 
 
 Ikon: satu set SVG sprite di `src/partials/header.html`, `viewBox 0 0 24 24`, stroke `1.6`–`1.8`, ukuran `.icon` 20px (`--lg` 28px).
 
-Rasio gambar: hero mengikuti layar, galeri 1/1, kartu 4/3 atau sesuai data, video 9/16.
+Rasio gambar: hero beranda 4/5 (poster berteks, tidak boleh terpotong; permintaan Eda 2026-12-22), hero halaman dalam mengikuti layar, galeri 1/1, kartu 4/3 atau sesuai data, video 9/16.
 
 ## 8. Migrasi 2026-12-22 (selesai)
 Hasil:

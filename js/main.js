@@ -98,13 +98,24 @@
   function initHero() {
     const slides = $$("[data-hero-slides] .hero__slide");
     if (slides.length < 2 || prefersReducedMotion) return;
+    // Slide berupa poster berteks: beri waktu baca lebih lama, dan sediakan tombol jeda (WCAG 2.2.2).
+    const pauseBtn = $("[data-hero-pause]");
     let index = 0;
+    let paused = false;
+    if (pauseBtn) {
+      pauseBtn.hidden = false;
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.setAttribute("aria-pressed", String(paused));
+        pauseBtn.setAttribute("aria-label", paused ? "Lanjutkan pergantian foto" : "Jeda pergantian foto");
+      });
+    }
     setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || paused) return;
       slides[index].classList.remove("is-active");
       index = (index + 1) % slides.length;
       slides[index].classList.add("is-active");
-    }, 5000);
+    }, 6500);
   }
 
   /* ---------- Carousel berbasis scroll-snap ---------- */
