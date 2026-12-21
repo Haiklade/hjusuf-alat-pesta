@@ -25,7 +25,7 @@ Jangan edit file `.html` di root. File itu hasil build dan akan tertimpa. Edit s
 | Foto cuplikan portofolio di beranda | `TEASER_IMAGES` di `tools/build.py` |
 | Video galeri | `src/data/video.json` (+ file di `assets/video/`) |
 | Reel Instagram di video galeri | `src/data/instagram.json` (link reel + poster `assets/video/ig-*.webp`, maks. 3 agar pas dengan kotak profil) |
-| Pertanyaan umum (`"draft": true` = belum dikonfirmasi pemilik) | `src/data/faq.json` |
+| Pertanyaan umum (`"draft": true` = belum dikonfirmasi pemilik: tampil di preview, disembunyikan di build final. Hapus tanda draft setelah dikonfirmasi) | `src/data/faq.json` |
 | Kalimat klien | `src/partials/trust.html` (hanya kalimat yang disetujui pemilik) |
 | Menu, logo, footer, alamat | `src/partials/header.html`, `src/partials/footer.html` |
 | Meta, Open Graph, schema bisnis | `src/partials/head.html` |

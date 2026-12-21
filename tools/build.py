@@ -355,7 +355,13 @@ def build(preview: bool = False) -> None:
     head, header, footer = (read(PARTIALS / f) for f in ("head.html", "header.html", "footer.html"))
     head = head.replace("{{v_css}}", asset_version("css/style.css"))
     footer = footer.replace("{{v_js}}", asset_version("js/main.js"))
-    faq = load_json("faq.json")
+    faq_all = load_json("faq.json")
+    drafts = [it["q"] for it in faq_all if it.get("draft")]
+    # Jawaban draft belum dikonfirmasi pemilik: hanya boleh tampil di preview,
+    # jangan sampai ikut ke situs final maupun data FAQPage untuk Google.
+    faq = faq_all if preview else [it for it in faq_all if not it.get("draft")]
+    if not faq:
+        sys.exit("[build] Tidak ada jawaban FAQ yang siap tayang di faq.json")
     renderers = {
         "catalog": lambda v: render_catalog(load_json("katalog.json"), v),
         "gallery": lambda v: render_gallery(load_json("portofolio.json"), v),
@@ -409,9 +415,9 @@ def build(preview: bool = False) -> None:
 
     write_seo_files(sitemap_paths)
     print(f"[build] sitemap.xml      {len(sitemap_paths)} halaman")
-    drafts = [it["q"] for it in faq if it.get("draft")]
     if drafts:
-        print(f"[build] Catatan: {len(drafts)} jawaban FAQ masih draft (perlu konfirmasi pemilik):")
+        status = "ikut tampil (preview)" if preview else "DISEMBUNYIKAN dari situs final"
+        print(f"[build] Catatan: {len(drafts)} jawaban FAQ masih draft, {status}. Perlu konfirmasi pemilik:")
         for q in drafts:
             print(f"          - {q}")
     print("[build] Mode:", "PREVIEW (noindex)" if preview else "FINAL")
