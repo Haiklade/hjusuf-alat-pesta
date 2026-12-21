@@ -31,7 +31,6 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /** Membuat URL WhatsApp dengan pesan yang sudah di-encode. */
   function waUrl(message) {
