@@ -1,7 +1,7 @@
 # DESIGN.md — Sewa Tenda (H. Jusuf Alat Pesta)
 
-> **Status: USULAN v2, menunggu persetujuan Eda** (dilengkapi 2026-12-22 dari draft ekstraksi 2026-12-21).
-> Kolom **Status** di tiap tabel: **ada** = sudah menjadi token di `css/style.css`; **usulan** = belum ada di CSS, baru dipasang setelah disetujui.
+> **Status: DISETUJUI Eda 2026-12-22.** Semua token sudah dipasang di `css/style.css` (branch `design-tokens`).
+> Kolom **Status** di tabel mencatat asal token: **ada** = sudah ada sebelum migrasi; **usulan** = ditambahkan lewat migrasi 2026-12-22.
 > Sumber token: `css/style.css` blok `:root`; font dimuat di `src/partials/head.html`.
 > Acuan aturan: `RULES AND PERSONA/rules/02-STANDAR-WEB.md` §3.
 > Semua halaman dan revisi wajib memakai token di bawah. Ubah file ini hanya dengan persetujuan Eda.
@@ -133,7 +133,15 @@ Ikon: satu set SVG sprite di `src/partials/header.html`, `viewBox 0 0 24 24`, st
 
 Rasio gambar: hero mengikuti layar, galeri 1/1, kartu 4/3 atau sesuai data, video 9/16.
 
-## 8. Temuan yang akan diperbaiki setelah disetujui
+## 8. Migrasi 2026-12-22 (selesai)
+Hasil:
+- Semua hex di komponen sudah diganti token. Satu-satunya hex yang tersisa ada di ikon panah `select` (data URL SVG, tidak bisa memakai `var()`).
+- Semua `font-size` memakai token `--fs-*`. Di HP, `--fs-h1` di-override menjadi `clamp(28px, 8vw, 34px)`.
+- Spacing tetap memakai `px` hanya untuk nilai fluid di dalam `clamp()` (jarak grid besar, padding hero/CTA/form; ujung-ujungnya sudah mengikuti skala), offset 1–3px, dan margin negatif label kartu (`-30px`).
+- Label kartu katalog: latar `--c-surface-2`, hover `--c-line-strong` (sebelumnya `#eef1f5` → `#e3e8ef`).
+- Belum ber-token (transparansi khusus, menunggu keputusan bila perlu): teks putih transparan di atas navy (`rgba(255,255,255,.55/.6/.82/.85/.88)`), lapisan hero halaman `.62`, gradien keterangan galeri, latar lightbox `.95`, ikon putar `.35`, badge video `.78`.
+
+### Temuan sebelum migrasi (arsip)
 1. **Border input `#c5cdd8` kontrasnya 1,6:1.** WCAG 1.4.11 meminta minimal 3:1 untuk batas kontrol form. Diganti `--c-field` (`#8592a3`). Ini satu-satunya perubahan yang terlihat secara visual.
 2. 12 hex dan sekitar 7 `rgba()` ditulis langsung di komponen. Semuanya diganti token di bagian 1.
 3. 25 ukuran font langsung diganti type scale di bagian 2. Ukuran `9.5px` dan `10.5px` naik ke `11px`.
@@ -146,9 +154,9 @@ Cara kerja migrasi:
 - Push hanya setelah Eda setuju.
 
 ## 9. Keputusan yang diminta dari Eda
-- [ ] Setujui token warna tambahan, termasuk warna status dan overlay (bagian 1)
-- [ ] Setujui type scale 11 token dengan batas bawah 11px (bagian 2)
-- [ ] Setujui skala spacing dan aturan pembulatannya (bagian 3)
-- [ ] Setujui radius 2 nilai dan shadow 2 level (bagian 4–5)
-- [ ] Setujui token motion (bagian 6)
-- [ ] Setelah semua disetujui: ubah status di baris 3 menjadi "DISETUJUI Eda <tanggal>", lalu jalankan migrasi di bagian 8
+- [x] Setujui token warna tambahan, termasuk warna status dan overlay (bagian 1)
+- [x] Setujui type scale 11 token dengan batas bawah 11px (bagian 2)
+- [x] Setujui skala spacing dan aturan pembulatannya (bagian 3)
+- [x] Setujui radius 2 nilai dan shadow 2 level (bagian 4–5)
+- [x] Setujui token motion (bagian 6)
+- [x] Status diubah menjadi "DISETUJUI Eda 2026-12-22", migrasi bagian 8 dijalankan
