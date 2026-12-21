@@ -56,22 +56,14 @@ Stack: HTML/CSS/JS statis. Sumber HTML di `src/pages/` dan `src/partials/`, data
 
 Maksimal 2 font, tanpa font mono. Body `16px`, line-height `1.7`, panjang baris paragraf maksimal sekitar 70 karakter (`max-width` 720–760px).
 
-### Type scale (usulan token)
-Saat ini ada 25 ukuran berbeda. Usulan: digabung menjadi 6 ukuran teks dan 5 ukuran heading.
+### Ukuran huruf (keputusan Eda 2026-12-22)
+Type scale token `--fs-*` **dibatalkan**. Ukuran huruf kembali memakai nilai asli per komponen di `css/style.css`, persis seperti sebelum migrasi.
 
-| Token | Nilai | Pemakaian | Menggantikan |
-|---|---|---|---|
-| `--fs-label` | `11px` | label huruf kapital kecil (badge, keterangan di HP). **Batas bawah: tidak boleh lebih kecil** | `9.5px`, `10.5px`, `11px` |
-| `--fs-xs` | `12px` | tombol, filter, keterangan foto/video | `11.5px`, `12px`, `12.5px` |
-| `--fs-sm` | `13px` | menu, teks kecil | `13px`, `13.5px` |
-| `--fs-md` | `14px` | teks kartu, footer, form hint | `14px`, `14.5px` |
-| `--fs-lead` | `15px` | paragraf pengantar seksi | `15px`, `15.5px` |
-| `--fs-body` | `16px` | paragraf, input form (minimal 16px di HP) | `16px` |
-| `--fs-h4` | `clamp(17px, 1.9vw, 22px)` | judul kartu, paket | `17px`–`22px` |
-| `--fs-h3` | `clamp(22px, 2.4vw, 27px)` | judul seksi kecil | `.section-title--sm` |
-| `--fs-h2` | `clamp(26px, 3vw, 34px)` | judul seksi | `.section-title` |
-| `--fs-h1` | `clamp(32px, 3.5vw, 48px)` | judul hero halaman | `.hero__title` |
-| `--fs-display` | `clamp(30px, 4.4vw, 52px)` | angka besar (facts, kapasitas) | `30px`–`52px` |
+Ukuran yang dipakai (acuan untuk komponen baru: pilih dari daftar ini, jangan membuat ukuran baru):
+- Teks: `9.5px` (badge video, HP), `10.5px`, `11px`, `11.5px`, `12px`, `12.5px` (tombol), `13px`, `13.5px`, `14px`, `14.5px`, `15px`, `15.5px`, `16px` (body, input form), `17px`, `20px`, `22px`
+- Heading fluid: `clamp(32px, 3.5vw, 48px)` (judul hero; HP `clamp(28px, 8vw, 34px)`), `clamp(30px, 4.4vw, 52px)` (judul halaman dalam), `clamp(26px, 3vw, 34px)` (judul seksi), `clamp(22px, 2.4vw, 27px)` (judul seksi kecil), serta ukuran khusus angka besar dan kutipan (lihat style.css)
+
+Catatan aksesibilitas: `9.5px` dan `10.5px` hanya dipakai untuk label huruf kapital pendek, tidak untuk kalimat.
 
 Huruf kapital kecil memakai `letter-spacing` `.08em`–`.18em`. Heading Cinzel selalu huruf kapital.
 
@@ -136,7 +128,7 @@ Rasio gambar: hero beranda 4/5 (poster berteks, tidak boleh terpotong; permintaa
 ## 8. Migrasi 2026-12-22 (selesai)
 Hasil:
 - Semua hex di komponen sudah diganti token. Satu-satunya hex yang tersisa ada di ikon panah `select` (data URL SVG, tidak bisa memakai `var()`).
-- Semua `font-size` memakai token `--fs-*`. Di HP, `--fs-h1` di-override menjadi `clamp(28px, 8vw, 34px)`.
+- Ukuran huruf sempat dipindah ke token `--fs-*`, lalu dikembalikan ke nilai asli atas permintaan Eda (2026-12-22). Token `--fs-*` dihapus dari `:root`.
 - Spacing tetap memakai `px` hanya untuk nilai fluid di dalam `clamp()` (jarak grid besar, padding hero/CTA/form; ujung-ujungnya sudah mengikuti skala), offset 1–3px, dan margin negatif label kartu (`-30px`).
 - Label kartu katalog: latar `--c-surface-2`, hover `--c-line-strong` (sebelumnya `#eef1f5` → `#e3e8ef`).
 - Belum ber-token (transparansi khusus, menunggu keputusan bila perlu): teks putih transparan di atas navy (`rgba(255,255,255,.55/.6/.82/.85/.88)`), lapisan hero halaman `.62`, gradien keterangan galeri, latar lightbox `.95`, ikon putar `.35`, badge video `.78`.
@@ -155,7 +147,7 @@ Cara kerja migrasi:
 
 ## 9. Keputusan yang diminta dari Eda
 - [x] Setujui token warna tambahan, termasuk warna status dan overlay (bagian 1)
-- [x] Setujui type scale 11 token dengan batas bawah 11px (bagian 2)
+- [x] ~~Setujui type scale 11 token dengan batas bawah 11px (bagian 2)~~ dibatalkan 2026-12-22: ukuran huruf kembali ke nilai asli
 - [x] Setujui skala spacing dan aturan pembulatannya (bagian 3)
 - [x] Setujui radius 2 nilai dan shadow 2 level (bagian 4–5)
 - [x] Setujui token motion (bagian 6)
