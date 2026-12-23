@@ -37,8 +37,9 @@ import hashlib
 import json
 import re
 import sys
-from html import escape
+from html import escape, unescape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -67,6 +68,10 @@ INCLUDE_RE = re.compile(r"\{\{>\s*([\w-]+)\s*\}\}")
 TOKEN_RE = re.compile(r"\{\{(catalog|gallery|video|instagram|faq):(\w+)\}\}")
 INSTAGRAM_PREFIX = "https://www.instagram.com/"
 IMG_RE = re.compile(r"<img\b[^>]*>")
+# Nomor WhatsApp juga ada di CONFIG.whatsapp (js/main.js) untuk pesan wishlist & formulir;
+# build() menolak jalan bila keduanya berbeda.
+WHATSAPP = "6281574900798"
+WA_LINK_RE = re.compile(r'<a\b[^>]*\sdata-wa-link="([^"]*)"[^>]*>')
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -162,6 +167,26 @@ def add_srcset(html: str) -> str:
             extra += f' srcset="{srcset}"' + ("" if "sizes=" in tag else f' sizes="{DEFAULT_SIZES}"')
         return tag.replace(f'src="{path}"', f'src="{path}"{extra}', 1)
     return IMG_RE.sub(repl, html)
+
+
+def wa_url(message: str) -> str:
+    """URL wa.me dengan pesan ter-encode, sama seperti encodeURIComponent di JS."""
+    return f"https://wa.me/{WHATSAPP}?text=" + quote(message, safe="-_.!~*'()")
+
+
+def add_wa_links(html: str) -> str:
+    """Tulis URL wa.me langsung di href link [data-wa-link].
+
+    Link harus sudah berisi wa.me di HTML (bukan "#" yang diisi JS) agar tetap jalan tanpa JS
+    dan agar trigger klik GTM "Click URL berisi wa.me" membaca URL yang benar.
+    """
+    def repl(match: re.Match) -> str:
+        tag = match.group(0)
+        if 'href="#"' not in tag:
+            sys.exit(f"[build] Link data-wa-link harus memakai href=\"#\": {tag[:80]}")
+        tag = tag.replace('href="#"', f'href="{escape(wa_url(unescape(match.group(1))))}"', 1)
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    return WA_LINK_RE.sub(repl, html)
 
 
 def preload_link(body: str, src: str) -> str:
@@ -352,6 +377,8 @@ def build(preview: bool = False) -> None:
     preview=True menambahkan meta robots noindex agar link preview
     tidak diindeks Google dan tidak bersaing dengan domain asli.
     """
+    if f'whatsapp: "{WHATSAPP}"' not in read(ROOT / "js" / "main.js"):
+        sys.exit("[build] Nomor WhatsApp di tools/build.py dan js/main.js (CONFIG.whatsapp) berbeda")
     head, header, footer = (read(PARTIALS / f) for f in ("head.html", "header.html", "footer.html"))
     head = head.replace("{{v_css}}", asset_version("css/style.css"))
     footer = footer.replace("{{v_js}}", asset_version("js/main.js"))
@@ -405,7 +432,7 @@ def build(preview: bool = False) -> None:
                 sys.exit(f"[build] Menu '{nav}' tidak ada di header ({page.name})")
             page_header = header.replace(marker, f'{marker} aria-current="page"')
 
-        html = page_head + add_srcset(page_header) + body.strip() + "\n" + add_srcset(footer)
+        html = add_wa_links(page_head + add_srcset(page_header) + body.strip() + "\n" + add_srcset(footer))
         leftover = re.findall(r"\{\{[^}]+\}\}", html)
         if leftover:
             sys.exit(f"[build] Placeholder belum terisi di {page.name}: {leftover}")

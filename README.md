@@ -45,6 +45,24 @@ python tools/build.py
 ```
 Build juga menulis `sitemap.xml` dan `robots.txt`, serta mengingatkan bila ada jawaban FAQ yang masih draft.
 
+## Tracking (Google Tag Manager & konversi Google Ads)
+GTM `GTM-KN2DBQ4W` (container yang sama dengan situs lama) dipasang **satu kali** di `src/partials/head.html`.
+Jangan tambah gtag `AW-…` langsung di HTML; semua tag diatur dari GTM agar konversi tidak dobel.
+
+Yang disediakan situs untuk GTM:
+| Konversi | Cara mendeteksi di GTM |
+|---|---|
+| Klik WhatsApp | Trigger *Click – Just Links*, Click URL berisi `wa.me` atau `api.whatsapp.com` |
+| Klik telepon | Trigger *Click – Just Links*, Click URL diawali `tel:` |
+| Form Cek Tanggal terkirim | Trigger *Custom Event* `cek_tanggal_terkirim` (hanya kirim via WhatsApp, `form_method = whatsapp`) |
+
+Semua link WhatsApp sudah berisi URL `wa.me` di HTML (diisi saat build dari `WHATSAPP` di `tools/build.py`,
+harus sama dengan `CONFIG.whatsapp` di `js/main.js`). Tombol "Kirim via WhatsApp" di formulir adalah tombol
+submit, jadi hanya terhitung sebagai konversi form, bukan klik WhatsApp.
+
+Di GTM: tambahkan tag **Conversion Linker** (trigger All Pages). Pada tag konversi, tambahkan syarat
+`Page Hostname` sama dengan `hjusufalatpesta.com` agar klik di preview GitHub Pages tidak ikut terhitung.
+
 ## Yang di-upload ke hosting
 Upload hanya: `*.html`, `sitemap.xml`, `robots.txt`, `favicon.ico`, `css/`, `js/`, `assets/`.
 Folder `src/`, `tools/`, `gambar/`, `logs/` tidak perlu di-upload.

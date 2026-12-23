@@ -8,7 +8,8 @@
   /* ---------- KONFIGURASI (ubah di sini) ---------- */
   const CONFIG = {
     brand: "H. Jusuf Alat Pesta",
-    // Nomor WhatsApp format internasional tanpa "+"
+    // Nomor WhatsApp format internasional tanpa "+". Link statis [data-wa-link] diisi saat
+    // build oleh tools/build.py (WHATSAPP); build gagal bila nomor di sana berbeda.
     whatsapp: "6281574900798",
     email: "hjusuf.tenda@gmail.com",
     // Isi URL akun bila sudah ada. Yang kosong tidak ditampilkan (tidak ada link mati).
@@ -48,13 +49,13 @@
     toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2400);
   }
 
-  /* ---------- Link WhatsApp statis ---------- */
-  function initWaLinks() {
-    $$("[data-wa-link]").forEach((link) => {
-      link.href = waUrl(link.dataset.waLink);
-      link.target = "_blank";
-      link.rel = "noopener";
-    });
+  /**
+   * Kirim event ke Google Tag Manager (dipakai sebagai konversi Google Ads).
+   * Aman bila GTM diblokir ad-blocker: dataLayer tetap array biasa.
+   */
+  function track(event, params = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, ...params });
   }
 
   /* ---------- Ikon sosial (hanya yang punya URL) ---------- */
@@ -207,7 +208,12 @@
     }
     if (empty) empty.hidden = count > 0;
     const send = $("[data-wishlist-send]");
-    if (send) send.hidden = count === 0;
+    if (send) {
+      send.hidden = count === 0;
+      // link wa.me sungguhan (bukan window.open) agar klik terbaca trigger klik link GTM
+      const lines = wishlist.items.map((i) => `- ${i.name}`).join("\n");
+      send.href = waUrl(`Halo admin ${CONFIG.brand}, saya tertarik menyewa:\n${lines}\n\nMohon info harga dan ketersediaannya.`);
+    }
 
     const formBox = $("[data-form-wishlist]");
     const formList = $("[data-form-wishlist-list]");
@@ -236,14 +242,6 @@
       }));
     });
 
-    const send = $("[data-wishlist-send]");
-    if (send) {
-      send.addEventListener("click", (e) => {
-        e.preventDefault();
-        const lines = wishlist.items.map((i) => `- ${i.name}`).join("\n");
-        window.open(waUrl(`Halo admin ${CONFIG.brand}, saya tertarik menyewa:\n${lines}\n\nMohon info harga dan ketersediaannya.`), "_blank", "noopener");
-      });
-    }
     render();
   }
 
@@ -505,6 +503,9 @@
       e.preventDefault();
       if (!validateAll()) return;
       const { body } = buildBookingMessage(new FormData(form));
+      // Konversi "form terkirim": hanya jalur WhatsApp (keputusan Eda 2026-12-23).
+      // Tombol ini <button>, bukan link wa.me, jadi tidak ikut terhitung sebagai klik WhatsApp.
+      track("cek_tanggal_terkirim", { form_method: "whatsapp" });
       window.open(waUrl(body), "_blank", "noopener");
     });
 
@@ -528,7 +529,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initWaLinks();
     initSocial();
     initHeader();
     initHero();
